@@ -73,7 +73,7 @@ function App() {
   const [selected, setSelected] = useState([]);
   const [tab, setTab] = useState('meta');
   const [notice, setNotice] = useState('');
-
+const [analysis, setAnalysis] = useState(null);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     localStorage.setItem('ml-theme', dark ? 'dark' : 'light');
@@ -125,7 +125,112 @@ async function load() {
   );
 
   const chosen = heroes.filter(h => selected.includes(h.id));
+function analyzeTeam() {
+  if (chosen.length < 2) return;
 
+  const counts = {
+    Tank: 0,
+    Fighter: 0,
+    Assassin: 0,
+    Mage: 0,
+    Marksman: 0,
+    Support: 0
+  };
+
+  chosen.forEach(hero => {
+    if (counts[hero.role] !== undefined) {
+      counts[hero.role]++;
+    }
+  });
+
+  const strengths = [];
+  const weaknesses = [];
+
+  if (counts.Marksman > 0) {
+    strengths.push('Uzoq masofadan barqaror zarar yetkazish imkoniyati bor.');
+  }
+
+  if (counts.Mage > 0) {
+    strengths.push('Sehrli zarar va qo‘shimcha nazorat imkoniyati mavjud.');
+  }
+
+  if (counts.Assassin > 0) {
+    strengths.push('Raqibning kuchsiz qahramonlarini tez yo‘q qilish imkoniyati bor.');
+  }
+
+  if (counts.Support > 0) {
+    strengths.push('Jamoada yordam berish va jangda omon qolish imkoniyati mavjud.');
+  }
+
+  if (counts.Tank > 0) {
+    strengths.push('Oldingi chiziqda zarbalarni qabul qila oladigan Tank bor.');
+  }
+
+  if (counts.Tank === 0) {
+    weaknesses.push('Jamoada Tank yo‘q. Oldingi chiziq himoyasi zaif bo‘lishi mumkin.');
+  }
+
+  if (counts.Marksman === 0) {
+    weaknesses.push('Marksman yo‘q. Uzoq davom etadigan janglarda zarar yetkazish qiyinlashishi mumkin.');
+  }
+
+  if (counts.Support === 0) {
+    weaknesses.push('Support yo‘q. Davolash va yordam imkoniyatlari cheklangan.');
+  }
+
+  if (counts.Mage === 0) {
+    weaknesses.push('Mage yo‘q. Sehrli zarar yetishmasligi mumkin.');
+  }
+
+  if (counts.Assassin === 0) {
+    weaknesses.push('Assassin yo‘q. Raqibning orqa chizig‘iga kirish qiyinlashishi mumkin.');
+  }
+
+  if (counts.Fighter > 0) {
+    strengths.push('Fighter jangda oldingi chiziqni qo‘llab-quvvatlay oladi.');
+  }
+
+  if (strengths.length === 0) {
+    strengths.push('Jamoa tarkibini birgalikda o‘ynash orqali samarali ishlatish mumkin.');
+  }
+
+  if (weaknesses.length === 0) {
+    weaknesses.push('Asosiy rollar mavjud. Endi qahramonlarning o‘zaro uyg‘unligiga e’tibor bering.');
+  }
+
+  let strategy = 'Jamoa bo‘lib harakat qiling, xaritani nazorat qiling va keraksiz janglardan qoching.';
+
+  if (counts.Tank > 0) {
+    strategy = 'Tank oldingi chiziqda jangni boshlasin. Qolgan qahramonlar uning ortidan hujum qilsin.';
+  } else if (counts.Fighter > 0) {
+    strategy = 'Fighter oldingi chiziqni ushlab tursin. Jamoa a’zolari bir-biridan uzoqlashmasin.';
+  }
+
+  if (counts.Assassin > 0) {
+    strategy += ' Assassin raqibning orqa chizig‘idagi kuchsiz nishonlarni izlasin.';
+  }
+
+  if (counts.Marksman > 0) {
+    strategy += ' Marksman xavfsiz masofada qolib, asosiy zarar yetkazsin.';
+  }
+
+  if (counts.Support > 0) {
+    strategy += ' Support jamoaning asosiy hujumchisiga yordam bersin.';
+  }
+
+  const roleSummary = Object.entries(counts)
+    .filter(([, count]) => count > 0)
+    .map(([name, count]) => `${roleNames[name] || name}: ${count}`)
+    .join(' • ');
+
+  setAnalysis({
+    roleSummary,
+    strengths,
+    weaknesses,
+    strategy,
+    heroes: chosen.map(hero => hero.name)
+  });
+}
   function toggle(id) {
     setSelected(old =>
       old.includes(id)
@@ -452,19 +557,57 @@ async function load() {
                 bosing. Tanlangan qahramonlar shu yerda ko‘rinadi.
               </div>
 
-              <button
-                className="primary"
-                disabled={selected.length < 2}
-                onClick={() =>
-                  setNotice(
-                    'Jamoa tanlandi! Strategiya va qarshi tanlovlar bo‘yicha admin tavsiyalarini tekshiring.'
-                  )
-                }
-              >
-                Jamoani tahlil qilish <Sparkles size={16} />
-              </button>
+               <button
+  className="primary"
+  disabled={selected.length < 2}
+  onClick={analyzeTeam}
+>
+  Jamoani tahlil qilish <Sparkles size={16} />
+</button>
             </div>
+{analysis && (
+  <div className="team-analysis">
+    <h3>⚔️ Jamoa tahlili</h3>
 
+    <p>
+      <b>Tanlangan qahramonlar:</b> {analysis.heroes.join(', ')}
+    </p>
+
+    <p>
+      <b>Jamoa tarkibi:</b> {analysis.roleSummary}
+    </p>
+
+    <div className="analysis-section">
+      <h4>✅ Kuchli tomonlar</h4>
+      <ul>
+        {analysis.strengths.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div className="analysis-section">
+      <h4>⚠️ Zaif tomonlar</h4>
+      <ul>
+        {analysis.weaknesses.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div className="analysis-section">
+      <h4>🎯 Tavsiya etilgan strategiya</h4>
+      <p>{analysis.strategy}</p>
+    </div>
+
+    <button
+      className="secondary"
+      onClick={() => setAnalysis(null)}
+    >
+      Tahlilni yopish
+    </button>
+  </div>
+)}
             <h3 className="subheading">Admin tavsiya qilgan jamoalar</h3>
 
             <div className="combo-list">
