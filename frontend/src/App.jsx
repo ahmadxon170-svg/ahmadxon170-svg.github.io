@@ -83,30 +83,35 @@ function App() {
     load();
   }, []);
 
-  async function load() {
-    try {
-      const [h, m, c] = await Promise.all([
-        fetch(`${API}/heroes`),
-        fetch(`${API}/meta`),
-        fetch(`${API}/combos`)
-      ]);
+   
+async function load() {
+  try {
+    const [h, m, c] = await Promise.all([
+      fetch(`${API}/heroes`),
+      fetch(`${API}/meta`),
+      fetch(`${API}/combos`)
+    ]);
 
-      if (h.ok) {
-       if (h.ok) {
-  const d = await h.json();
+    if (h.ok) {
+      const d = await h.json();
+      if (Array.isArray(d)) {
+        setHeroes(d);
+      }
+    }
 
-  if (Array.isArray(d)) {
-    setHeroes(d);
+    if (m.ok) {
+      setMeta(await m.json());
+    }
+
+    if (c.ok) {
+      setCombos(await c.json());
+    }
+  } catch {
+    setNotice(
+      'Namuna ma’lumotlari ko‘rsatilmoqda. Server bilan aloqa tiklangach, asosiy ma’lumotlar yuklanadi.'
+    );
   }
 }
-      if (m.ok) setMeta(await m.json());
-      if (c.ok) setCombos(await c.json());
-    } catch {
-      setNotice(
-        'Namuna ma’lumotlari ko‘rsatilmoqda. Server bilan aloqa tiklangach, asosiy ma’lumotlar yuklanadi.'
-      );
-    }
-  }
 
   const visible = useMemo(
     () =>
