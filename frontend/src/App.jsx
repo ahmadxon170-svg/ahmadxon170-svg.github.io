@@ -5,8 +5,7 @@ import {
   Users, RefreshCw, LockKeyhole, X
 } from 'lucide-react';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
-
+ const API = 'https://ahmad-ml-meta-api.onrender.com/api';
 const roles = [
   'Barchasi', 'Tank', 'Fighter', 'Assassin',
   'Mage', 'Marksman', 'Support'
@@ -93,10 +92,13 @@ function App() {
       ]);
 
       if (h.ok) {
-        const d = await h.json();
-        if (Array.isArray(d) && d.length) setHeroes(d);
-      }
+       if (h.ok) {
+  const d = await h.json();
 
+  if (Array.isArray(d)) {
+    setHeroes(d);
+  }
+}
       if (m.ok) setMeta(await m.json());
       if (c.ok) setCombos(await c.json());
     } catch {
