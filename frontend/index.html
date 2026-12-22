@@ -1,1 +1,1087 @@
-<!doctype html><html lang="uz"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#101525"/><title>AHMAD ML META — Meta va Combo</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AHMAD ML META v2 — To‘liq Interaktiv Ko‘rinish</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --background: #090d16;
+      --card: #111827;
+      --border: #24324d;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #062538;
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --error: #f43f5e;
+    }
+    @media (prefers-color-scheme: light) { :root {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --border: #dbe3ef;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --accent: #d97706;
+      --success: #16a34a;
+      --error: #e11d48;
+    } }
+    #app-root[data-theme="dark"] {
+      --background: #090d16;
+      --card: #111827;
+      --border: #24324d;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #062538;
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --error: #f43f5e;
+    }
+    #app-root[data-theme="light"] {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --border: #dbe3ef;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --accent: #d97706;
+      --success: #16a34a;
+      --error: #e11d48;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app-root" class="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-extrabold flex items-center justify-center text-sm">
+            ML
+          </div>
+          <div>
+            <div class="text-sm font-extrabold tracking-wide">AHMAD <span class="text-[var(--accent)]">ML META</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">v2 • Build &bull; Emblema &bull; Counter-Pick &bull; Kombolar</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-view="meta" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Meta (134)
+          </button>
+          <button type="button" data-view="items" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">
+            Jihozlar
+          </button>
+          <button type="button" data-view="counter" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">
+            Counter-Pick
+          </button>
+          <button type="button" data-view="team" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">
+            Jamoa (<span id="nav-team-count">0</span>)
+          </button>
+          <button type="button" data-view="admin" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">
+            Boshqaruv
+          </button>
+          <button id="theme-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
+            Tizim rejimi
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- META HEROES VIEW -->
+    <main id="meta-view" class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-7 space-y-2.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border border-[var(--border)] text-[var(--primary)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            MAVSUM METASI • BUILD VA KOMBO QO‘LLANMA
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight text-[var(--foreground)]">
+            G‘ALABA <span class="text-[var(--accent)]">STRATEGIYADAN</span> BOSHLANADI.
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] max-w-xl">
+            Istalgan qahramon kartasini bosing — 6 talik build, emblema, tez o‘ldirish combosi va counter-picklar darhol ochiladi.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">YAMOQ</div>
+            <div id="kpi-patch" class="text-sm font-bold mt-1">Patch 1.9.32</div>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">YANGILANISH</div>
+            <div class="text-sm font-bold mt-1">2026-12-22</div>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">QAHRAMONLAR</div>
+            <div id="hero-count" class="text-sm font-bold mt-1">6 ta</div>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">TAVSIYA JAMOALAR</div>
+            <div id="combo-count" class="text-sm font-bold mt-1 text-[var(--accent)]">2 ta</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analytics-strip" class="grid grid-cols-1 lg:grid-cols-3 gap-3"></section>
+
+      <section class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="search-box" type="text" placeholder="Qahramon nomi, roli yoki yo‘lak bo‘yicha qidirish..."
+            class="flex-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          <select id="tier-box" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)]">
+            <option value="ALL">Barcha darajalar</option>
+            <option value="S">S daraja</option>
+            <option value="A">A daraja</option>
+            <option value="B">B daraja</option>
+            <option value="C">C daraja</option>
+          </select>
+        </div>
+        <div id="role-bar" class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1"></div>
+      </section>
+
+      <section id="hero-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></section>
+    </main>
+
+    <!-- ITEMS CATALOG VIEW -->
+    <main id="items-view" class="hidden max-w-6xl mx-auto px-4 py-5 space-y-5">
+      <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">MLBB Jihozlar Katalogi</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Barcha Hujum, Sehr, Himoya, Oyoq kiyim, O‘rmon va Roam jihozlari o‘z rasmi va ta’siri bilan.</p>
+          </div>
+          <input id="item-search" type="text" placeholder="Jihoz qidirish..." class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs w-full sm:w-64" />
+        </div>
+        <div id="item-cat-bar" class="flex flex-wrap gap-1.5"></div>
+      </section>
+      <section id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></section>
+    </main>
+
+    <!-- COUNTER-PICK VIEW -->
+    <main id="counter-view" class="hidden max-w-6xl mx-auto px-4 py-5 space-y-5">
+      <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div>
+          <h2 class="text-lg font-bold">Counter-Pick Yordamchisi</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Raqib tanlagan qahramonni bosing — unga qarshi eng yaxshi counterlar va xavfli combosi chiqadi.</p>
+        </div>
+        <div id="counter-hero-chips" class="flex flex-wrap gap-2"></div>
+      </section>
+
+      <section id="counter-result" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></section>
+    </main>
+
+    <!-- TEAM BUILDER VIEW -->
+    <main id="team-view" class="hidden max-w-6xl mx-auto px-4 py-5 space-y-5">
+      <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold">Jamoa tuzuvchi va Jonli Tahlil</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Meta bo‘limidan 2–5 ta qahramon qo‘shing — rol balansi va xavfli raqiblar avtomatik hisoblanadi.</p>
+          </div>
+          <button id="clear-team-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs cursor-pointer hover:border-[var(--primary)]">
+            Tozalash
+          </button>
+        </div>
+
+        <div id="team-slots" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        <div id="team-analysis-box"></div>
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-sm font-bold text-[var(--muted-foreground)]">Admin tavsiya qilgan jamoalar</h3>
+        <div id="public-combo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </section>
+    </main>
+
+    <!-- ADMIN VIEW -->
+    <main id="admin-view" class="hidden max-w-4xl mx-auto px-4 py-5 space-y-5">
+      <section id="admin-login-box" class="max-w-md mx-auto p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+        <div>
+          <h2 class="text-lg font-bold">Admin hisobiga kirish</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Boshqaruv paneli parol bilan himoyalangan. Sinov uchun parol: <code class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">admin123</code></p>
+        </div>
+        <label class="block space-y-1 text-xs">
+          <span class="text-[var(--muted-foreground)]">Admin paroli</span>
+          <input id="admin-pass-input" type="password" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" placeholder="Parolni kiriting..." />
+        </label>
+        <div class="flex items-center gap-3">
+          <button id="admin-login-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+            Kirish
+          </button>
+          <span id="login-error" class="text-xs text-[var(--error)]"></span>
+        </div>
+      </section>
+
+      <div id="admin-panel-content" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-admintab="heroes" class="admin-subtab px-3 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+              Qahramonlar
+            </button>
+            <button type="button" data-admintab="combos" class="admin-subtab px-3 py-1 rounded-lg font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+              Jamoalar va Kombolar (2/3/5-lik)
+            </button>
+            <button type="button" data-admintab="patch" class="admin-subtab px-3 py-1 rounded-lg font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
+              Yamoq
+            </button>
+          </div>
+          <button id="admin-logout-btn" type="button" class="px-3 py-1 rounded-lg border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">
+            Chiqish
+          </button>
+        </div>
+
+        <!-- Admin Heroes Pane -->
+        <div id="admin-heroes-pane" class="space-y-5">
+          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h2 id="form-title" class="text-lg font-bold">Yangi qahramon qo‘shish</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Pastdagi ro‘yxatdan "Tahrirlash"ni bossangiz, barcha build va kombo maydonlari ham avtomatik to‘ladi.</p>
+              </div>
+              <button id="cancel-edit" type="button" class="hidden px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs cursor-pointer">
+                Bekor qilish
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Qahramon nomi</span>
+                <input id="f-name" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Gusion" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Roli</span>
+                <select id="f-role" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                  <option>Tank</option><option>Fighter</option><option>Assassin</option><option>Mage</option><option>Marksman</option><option>Support</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Daraja</span>
+                <select id="f-tier" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                  <option>S</option><option>A</option><option>B</option><option>C</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">G‘alaba foizi (%)</span>
+                <input id="f-wr" type="number" step="0.1" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Emblema</span>
+                <input id="f-emblem" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Assassin (Rupture, Lethal Ignition)" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Battle Spell</span>
+                <input id="f-spell" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Flicker / Retribution" />
+              </label>
+              <label class="space-y-1 sm:col-span-2">
+                <span class="text-[var(--muted-foreground)]">Build (6 ta jihoz, vergul bilan)</span>
+                <input id="f-build" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Tough Boots, Hunter Strike, ..." />
+              </label>
+              <label class="space-y-1 sm:col-span-2">
+                <span class="text-[var(--muted-foreground)]">Tez o‘ldirish Combo ketma-ketligi</span>
+                <input id="f-combo" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Skill 2 → Skill 1 → Ultimate → Basic Attack" />
+              </label>
+              <label class="space-y-1 sm:col-span-2">
+                <span class="text-[var(--muted-foreground)]">Rasm havolasi (URL)</span>
+                <input id="f-img" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="https://..." />
+              </label>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button id="save-hero" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+                Saqlash (Demo)
+              </button>
+              <span id="save-msg" class="text-xs text-[var(--success)]"></span>
+            </div>
+          </section>
+
+          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-bold">Mavjud qahramonlar</h3>
+            <div id="admin-list" class="divide-y divide-[var(--border)]"></div>
+          </section>
+        </div>
+
+        <!-- Admin Combos Pane -->
+        <div id="admin-combos-pane" class="hidden space-y-5">
+          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 id="combo-form-title" class="text-lg font-bold">Yangi jamoa / combo tuzish</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">2-lik, 3-lik yoki 5-lik kombolar tuzing va mavjudlarini tahrirlang.</p>
+              </div>
+              <button id="cancel-combo-edit" type="button" class="hidden px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs cursor-pointer">Bekor qilish</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)]">Combo turi:</span>
+              <button type="button" data-csize="2" class="csize-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">2-lik</button>
+              <button type="button" data-csize="3" class="csize-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">3-lik</button>
+              <button type="button" data-csize="5" class="csize-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">5-lik</button>
+              <span id="combo-pick-count" class="ml-auto text-[var(--muted-foreground)]">Tanlandi: 0/5</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Combo nomi</span>
+                <input id="c-title" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Masalan: Tigreal + Vexana Combo" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Qiyinlik</span>
+                <select id="c-diff" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                  <option>Oson</option><option selected>O‘rta</option><option>Qiyin</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Qahramonlarni tanlang:</div>
+              <div id="combo-hero-picker" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button id="save-combo" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+                Jamoani saqlash (Demo)
+              </button>
+              <span id="combo-msg" class="text-xs text-[var(--success)]"></span>
+            </div>
+          </section>
+
+          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-bold">Tavsiya qilingan jamoalar</h3>
+            <div id="admin-combo-list" class="divide-y divide-[var(--border)]"></div>
+          </section>
+        </div>
+
+        <!-- Admin Patch Pane -->
+        <div id="admin-patch-pane" class="hidden">
+          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h2 class="text-lg font-bold">Yamoq (Patch) ma’lumoti</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Yamoq nomi</span>
+                <input id="p-name" type="text" value="Patch 1.9.32" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+              </label>
+              <div class="flex items-end">
+                <button id="save-patch-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+                  Yamoqni yangilash
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- HERO DETAIL MODAL (Build + Emblem + Skill Combo) -->
+    <div id="hero-modal" class="hidden fixed inset-0 z-40 bg-black/65 flex items-center justify-center p-4">
+      <div class="w-full max-w-xl rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="m-name" class="text-lg font-bold"></h3>
+              <span id="m-tier" class="px-2 py-0.5 rounded text-xs font-bold bg-[var(--accent)] text-[var(--primary-foreground)]"></span>
+            </div>
+            <p id="m-meta" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+          </div>
+          <button id="m-close" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs cursor-pointer">Yopish</button>
+        </div>
+
+        <div id="m-gauges" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"></div>
+
+        <p id="m-desc" class="text-xs text-[var(--muted-foreground)]"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">EMBLEMA</div>
+            <div id="m-emblem" class="font-semibold mt-1"></div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">BATTLE SPELL</div>
+            <div id="m-spell" class="font-semibold mt-1"></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-[var(--muted-foreground)]">TAVSIYA ETILGAN BUILD (6 TA JIHОZ)</div>
+          <div id="m-build" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 space-y-2">
+          <div class="text-[11px] font-bold text-[var(--accent)]">TEZ O‘LDIRISH COMBO KETMA-KETLIGI</div>
+          <div id="m-combo" class="flex flex-wrap items-center gap-1.5 text-xs font-bold"></div>
+          <p id="m-tips" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[11px] font-bold text-[var(--success)]">KUCHLI TOMONLARI</div>
+            <div id="m-strong" class="mt-1"></div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[11px] font-bold text-[var(--error)]">COUNTER QAHRAMONLAR</div>
+            <div id="m-weak" class="mt-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROLES = ["Barchasi", "Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support"];
+    const ROLE_UZ = { Tank: "Tank", Fighter: "Jangchi", Assassin: "Qotil", Mage: "Sehrgar", Marksman: "Otuvchi", Support: "Yordamchi" };
+
+    const ROLE_PRESETS = {
+      Tank: { build: ["Tough Boots", "Dominance Ice", "Athena's Shield", "Antique Cuirass", "Blade Armor", "Immortality"], emblem: "Tank (Vitality, Tenacity, Concussive Blast)", spell: "Flicker", combo: "Flicker → Ultimate → Skill 2 → Skill 1", strengths: ["Kuchli CC", "Himoya"], weaknesses: ["Diggie", "Valir", "Karrie"] },
+      Fighter: { build: ["Tough Boots", "War Axe", "Hunter Strike", "Dominance Ice", "Oracle", "Immortality"], emblem: "Fighter (Firmness, Festival of Blood, Brave Smite)", spell: "Flicker / Vengeance", combo: "Skill 1 → Skill 2 → Ultimate → Basic Attack", strengths: ["Yakka jang", "Chidamlilik"], weaknesses: ["Valir", "X.Borg", "Cici"] },
+      Assassin: { build: ["Tough Boots", "Hunter Strike", "Blade of the Heptaseas", "Sky Piercer", "Malefic Roar", "Immortality"], emblem: "Assassin (Rupture, Seasoned Hunter, Lethal Ignition)", spell: "Retribution", combo: "Skill 1 → Skill 2 → Ultimate → Basic Attack", strengths: ["Tez harakat", "Burst zarar"], weaknesses: ["Khufra", "Minsitthar", "Saber"] },
+      Mage: { build: ["Magic Shoes", "Enchanted Talisman", "Glowing Wand", "Holy Crystal", "Divine Glaive", "Winter Crown"], emblem: "Mage (Inspire, Bargain Hunter, Impure Rage)", spell: "Flicker", combo: "Skill 2 (CC) → Skill 1 → Ultimate", strengths: ["Hududiy zarar", "Tez tozalash"], weaknesses: ["Hayabusa", "Ling", "Helcurt"] },
+      Marksman: { build: ["Swift Boots", "Corrosion Scythe", "Demon Hunter Sword", "Golden Staff", "Malefic Roar", "Wind of Nature"], emblem: "Marksman (Thrill, Weapon Master, Quantum Charge)", spell: "Flicker / Inspire", combo: "Skill 1 → Basic Attack → Ultimate → Wind of Nature", strengths: ["Kechki zarar", "Obyektlar"], weaknesses: ["Fanny", "Hayabusa", "Natalia"] },
+      Support: { build: ["Magic Shoes", "Flask of the Oasis", "Fleeting Time", "Dominance Ice", "Oracle", "Immortality"], emblem: "Support (Agility, Pull Yourself Together, Focusing Mark)", spell: "Flicker / Revitalize", combo: "Skill 2 → Skill 1 → Ultimate", strengths: ["Davolash", "Tezlatish"], weaknesses: ["Baxia", "Saber", "Yin"] }
+    };
+
+    const ITEMS = [
+      { name: "Blade of Despair", cat: "Attack", catUz: "Hujum", shape: "sword", stat: "+160 Hujum • HP <50% ga +25% zarar" },
+      { name: "Hunter Strike", cat: "Attack", catUz: "Hujum", shape: "scythe", stat: "+80 Hujum • +10% CDR • Tezlik" },
+      { name: "War Axe", cat: "Attack", catUz: "Hujum", shape: "axe", stat: "Stack yig‘ib zarar va Spell Vamp beradi" },
+      { name: "Malefic Roar", cat: "Attack", catUz: "Hujum", shape: "gun", stat: "Tanklarga qarshi Fizik teshib o‘tish" },
+      { name: "Endless Battle", cat: "Attack", catUz: "Hujum", shape: "sword", stat: "Skilldan keyin True Damage • Lifesteal" },
+      { name: "Demon Hunter Sword", cat: "Attack", catUz: "Hujum", shape: "sword", stat: "HP ga qarab qo‘shimcha zarar" },
+      { name: "Corrosion Scythe", cat: "Attack", catUz: "Hujum", shape: "scythe", stat: "Oddiy zarbada sekinlashtirish" },
+      { name: "Golden Staff", cat: "Attack", catUz: "Hujum", shape: "spear", stat: "Attack Speed effektlarini tezlatadi" },
+      { name: "Wind of Nature", cat: "Attack", catUz: "Hujum", shape: "bow", stat: "2 soniya fizik zarardan immunitet" },
+      { name: "Sky Piercer", cat: "Attack", catUz: "Hujum", shape: "dagger", stat: "Kam HP li raqibni bir zumda tugatadi" },
+      { name: "Blade of the Heptaseas", cat: "Attack", catUz: "Hujum", shape: "dagger", stat: "Kutilmagan zarbani kuchaytiradi" },
+      { name: "Rose Gold Meteor", cat: "Attack", catUz: "Hujum", shape: "sword", stat: "HP kamayganda sehrdan qalqon" },
+      { name: "Holy Crystal", cat: "Magic", catUz: "Sehr", shape: "crystal", stat: "+185 Sehrli kuch • Magic Power oshiradi" },
+      { name: "Divine Glaive", cat: "Magic", catUz: "Sehr", shape: "wand", stat: "+40% Magic Penetration" },
+      { name: "Clock of Destiny", cat: "Magic", catUz: "Sehr", shape: "orb", stat: "Stack bilan HP va himoya/sehr" },
+      { name: "Enchanted Talisman", cat: "Magic", catUz: "Sehr", shape: "book", stat: "+20% CDR • Mana tiklash" },
+      { name: "Glowing Wand", cat: "Magic", catUz: "Sehr", shape: "wand", stat: "Yoqish zarari + Anti-Heal" },
+      { name: "Genius Wand", cat: "Magic", catUz: "Sehr", shape: "wand", stat: "Raqib sehr himoyasini kamaytiradi" },
+      { name: "Concentrated Energy", cat: "Magic", catUz: "Sehr", shape: "orb", stat: "+20% Spell Vamp" },
+      { name: "Wishing Lantern", cat: "Magic", catUz: "Sehr", shape: "lantern", stat: "Zarar bo‘yicha portlovchi kapalak" },
+      { name: "Ice Queen Wand", cat: "Magic", catUz: "Sehr", shape: "wand", stat: "Skill tekkan raqibni sekinlashtiradi" },
+      { name: "Winter Crown", cat: "Magic", catUz: "Sehr", shape: "crown", stat: "2 soniya muz qalqon (invulnerable)" },
+      { name: "Flask of the Oasis", cat: "Magic", catUz: "Sehr", shape: "orb", stat: "Ittifoqchi HP kamayganda qalqon" },
+      { name: "Fleeting Time", cat: "Magic", catUz: "Sehr", shape: "orb", stat: "Kill/Assist da Ultimate sovishini kesadi" },
+      { name: "Immortality", cat: "Defense", catUz: "Himoya", shape: "shield", stat: "O‘lgandan 2.5s o‘tib qayta tiriltiradi" },
+      { name: "Dominance Ice", cat: "Defense", catUz: "Himoya", shape: "armor", stat: "Anti-Heal + Attack Speed pasaytirish" },
+      { name: "Athena's Shield", cat: "Defense", catUz: "Himoya", shape: "shield", stat: "Sehrli burst zarardan kuchli qalqon" },
+      { name: "Antique Cuirass", cat: "Defense", catUz: "Himoya", shape: "armor", stat: "Fizik skill zarbasini kamaytiradi" },
+      { name: "Blade Armor", cat: "Defense", catUz: "Himoya", shape: "armor", stat: "Oddiy zarbani raqibga qaytaradi" },
+      { name: "Oracle", cat: "Defense", catUz: "Himoya", shape: "shield", stat: "Shield va HP tiklanishini +30% oshiradi" },
+      { name: "Queen's Wings", cat: "Defense", catUz: "Himoya", shape: "wings", stat: "Kam HP da zarar kamaytirish + Spell Vamp" },
+      { name: "Tough Boots", cat: "Movement", catUz: "Oyoq kiyim", shape: "boots", stat: "+40 Tezlik • -30% CC vaqti" },
+      { name: "Magic Shoes", cat: "Movement", catUz: "Oyoq kiyim", shape: "boots", stat: "+40 Tezlik • +10% CDR" },
+      { name: "Swift Boots", cat: "Movement", catUz: "Oyoq kiyim", shape: "boots", stat: "+40 Tezlik • +15% Attack Speed" },
+      { name: "Arcane Boots", cat: "Movement", catUz: "Oyoq kiyim", shape: "boots", stat: "+40 Tezlik • Magic Penetration" },
+      { name: "Demon Shoes", cat: "Movement", catUz: "Oyoq kiyim", shape: "boots", stat: "+40 Tezlik • Mana tiklaydi" },
+      { name: "Flame Retribution", cat: "Jungle", catUz: "O‘rmon", shape: "flame", stat: "Raqib hujum kuchini o‘g‘irlaydi" },
+      { name: "Conceal", cat: "Roam", catUz: "Roam", shape: "mask", stat: "Jamoani ko‘rinmas qilib tezlik beradi" }
+    ];
+
+    const ITEM_PAL = {
+      Attack: "border-rose-500/60 bg-rose-500/15 text-rose-400",
+      Magic: "border-purple-500/60 bg-purple-500/15 text-purple-400",
+      Defense: "border-emerald-500/60 bg-emerald-500/15 text-emerald-400",
+      Movement: "border-sky-500/60 bg-sky-500/15 text-sky-400",
+      Jungle: "border-orange-500/60 bg-orange-500/15 text-orange-400",
+      Roam: "border-amber-500/60 bg-amber-500/15 text-amber-400"
+    };
+
+    function itemMeta(name) {
+      const low = String(name || "").toLowerCase();
+      return ITEMS.find(i => i.name.toLowerCase() === low || low.includes(i.name.toLowerCase()))
+        || { name, cat: "Attack", catUz: "Hujum", shape: "sword", stat: "Jangovor jihoz" };
+    }
+
+    function itemSvg(shape, px) {
+      const p = {
+        sword: '<path d="M19 3l2 2-9 9-2-2 9-9z"/><path d="M5 19l5-5"/><path d="M4 16l4 4"/>',
+        dagger: '<path d="M17 4l3 3-8 8-3-3 8-8z"/><path d="M4 20l5-5"/>',
+        axe: '<path d="M5 19L19 5"/><path d="M14 4c4 0 6 3 6 6-3 0-5-1-6-3"/>',
+        scythe: '<path d="M6 20L16 6"/><path d="M16 6c-4-2-9-1-12 3 4-1 7 0 9 2"/>',
+        gun: '<path d="M3 10h15l3 2v2h-6l-2 5H9l1-5H3v-4z"/>',
+        bow: '<path d="M6 4c8 4 8 12 0 16"/><path d="M6 4v16"/><path d="M4 12h16"/>',
+        spear: '<path d="M4 20L18 6"/><path d="M15 4l5 1-1 5-4-6z"/>',
+        wand: '<path d="M5 19L15 9"/><path d="M17 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/>',
+        crystal: '<polygon points="12 3 19 9 16 20 8 20 5 9"/>',
+        orb: '<circle cx="12" cy="12" r="7"/><path d="M9 10a4 4 0 0 1 5-1"/>',
+        book: '<path d="M5 5h11a3 3 0 0 1 3 3v11H8a3 3 0 0 0-3 3V5z"/>',
+        lantern: '<path d="M9 4h6"/><rect x="7" y="7" width="10" height="11" rx="3"/>',
+        crown: '<path d="M3 18h18l-2-10-4 4-3-6-3 6-4-4-2 10z"/>',
+        shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>',
+        armor: '<path d="M6 5l3-2h6l3 2 2 4-3 2v9H7v-9L4 9l2-4z"/>',
+        wings: '<path d="M4 8c4 0 7 3 8 7 1-4 4-7 8-7-1 5-4 8-8 10-4-2-7-5-8-10z"/>',
+        boots: '<path d="M7 4h6v8l5 2v4H6V4h1z"/>',
+        flame: '<path d="M12 3c3 4 5 6.5 5 10a5 5 0 1 1-10 0c0-2.5 1.5-4.5 3-6 0 2 1 3 2 3 0-3 0-5 0-7z"/>',
+        mask: '<path d="M4 8c4-2 12-2 16 0l-2 9c-3 2-9 2-12 0L4 8z"/>'
+      };
+      return `<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p[shape] || p.sword}</svg>`;
+    }
+
+    function itemBadge(name, boxPx = 28) {
+      const m = itemMeta(name);
+      const cls = ITEM_PAL[m.cat] || ITEM_PAL.Attack;
+      return `<span title="${m.name} (${m.catUz}): ${m.stat}" class="inline-flex items-center justify-center rounded-lg border shrink-0 ${cls}" style="width:${boxPx}px;height:${boxPx}px">${itemSvg(m.shape, Math.round(boxPx * 0.56))}</span>`;
+    }
+
+    const RAW_134 = [
+      ["Aamon","Assassin","Jungle","A",51.3,1.8,3.2],["Akai","Tank","Roam / Jungle","A",51.6,1.5,4.1],["Aldous","Fighter","EXP Lane","B",49.4,1.9,1.5],["Alice","Tank","EXP / Mid Lane","A",52.1,1.2,5.8],["Alpha","Fighter","Jungle / EXP Lane","S",53.4,4.2,18.6],["Alucard","Fighter","Jungle","B",50.2,2.7,1.8],["Angela","Support","Roam","A",51.7,4.6,12.1],["Argus","Fighter","EXP Lane","B",51.0,2.1,2.4],["Arlott","Fighter","EXP Lane","A",51.8,2.3,7.2],["Atlas","Tank","Roam","A",51.5,1.8,6.4],
+      ["Aulus","Fighter","Jungle","C",48.9,0.9,0.6],["Aurora","Mage","Mid Lane","A",52.3,2.5,9.1],["Badang","Fighter","EXP Lane","A",51.1,2.2,3.5],["Balmond","Fighter","Jungle","B",49.6,2.0,1.1],["Bane","Fighter","Jungle / EXP Lane","B",50.4,1.7,1.0],["Barats","Tank","Jungle","A",51.9,1.4,4.8],["Baxia","Tank","Jungle / Roam","A",51.4,1.1,2.6],["Beatrix","Marksman","Gold Lane","A",50.9,2.8,6.8],["Belerick","Tank","Roam","A",52.6,2.4,5.1],["Benedetta","Assassin","EXP / Jungle","A",52.0,1.6,4.9],
+      ["Brody","Marksman","Gold Lane","A",51.2,3.1,4.2],["Bruno","Marksman","Gold Lane","S",53.1,4.4,19.3],["Carmilla","Support","Roam","A",52.2,1.3,3.1],["Cecilion","Mage","Mid Lane","S",53.6,3.8,16.4],["Chang'e","Mage","Mid Lane","B",50.8,2.9,3.4],["Chip","Tank","Roam","S",53.9,1.7,29.5],["Chou","Fighter","Roam / EXP Lane","A",50.7,4.1,8.2],["Cici","Fighter","EXP Lane","A",52.4,2.6,6.7],["Claude","Marksman","Gold Lane","A",51.0,2.9,5.5],["Clint","Marksman","Gold Lane","A",51.6,3.3,2.9],
+      ["Cyclops","Mage","Mid / Jungle","B",50.5,2.2,1.4],["Diggie","Support","Roam","A",52.8,1.6,14.3],["Dori","Mage","Mid Lane","S",53.2,3.0,21.0],["Dyrroth","Fighter","EXP / Jungle","B",50.1,3.5,4.6],["Edith","Tank","Roam / EXP Lane","S",53.3,2.7,11.2],["Esmeralda","Mage","EXP Lane","B",50.3,1.8,2.1],["Estes","Support","Roam","B",51.1,2.5,13.8],["Eudora","Mage","Mid Lane","B",50.0,2.6,2.3],["Fanny","Assassin","Jungle","S",54.4,2.1,58.2],["Faramis","Support","Mid / Roam","A",51.7,1.1,4.5],
+      ["Floryn","Support","Roam","B",50.4,2.4,3.1],["Franco","Tank","Roam","A",50.6,4.9,14.7],["Fredrinn","Tank","Jungle","S",53.5,2.8,22.4],["Freya","Fighter","Jungle / EXP Lane","A",52.7,1.5,6.2],["Gatotkaca","Tank","Roam / EXP Lane","S",53.8,3.9,17.9],["Gloo","Tank","EXP / Roam","B",50.9,1.0,2.8],["Gord","Mage","Mid Lane","B",49.8,1.8,1.2],["Granger","Marksman","Gold Lane / Jungle","S",52.7,4.5,24.5],["Grock","Tank","Roam","B",50.2,1.1,1.7],["Guinevere","Fighter","EXP / Jungle","A",51.4,2.1,5.4],
+      ["Gusion","Assassin","Mid / Jungle","B",49.8,3.7,6.1],["Hanabi","Marksman","Gold Lane","B",50.1,4.8,4.0],["Hanzo","Assassin","Jungle","B",50.5,2.0,7.6],["Harith","Mage","Gold / Mid Lane","S",53.1,2.4,15.8],["Harley","Mage","Jungle","B",50.6,2.5,7.2],["Hayabusa","Assassin","Jungle","S",53.9,3.4,51.0],["Helcurt","Assassin","Jungle / Roam","A",52.5,2.2,16.5],["Hilda","Fighter","Roam / EXP Lane","A",52.2,2.0,6.9],["Hirara","Assassin","Jungle","S",54.0,2.9,36.4],["Hylos","Tank","Roam / EXP Lane","S",54.1,3.2,26.8],
+      ["Irithel","Marksman","Gold Lane","A",51.9,2.3,2.5],["Ixia","Marksman","Gold Lane","A",51.8,2.1,3.7],["Jawhead","Fighter","Roam / Jungle","B",50.7,1.6,2.2],["Johnson","Tank","Roam","B",50.9,2.9,6.5],["Joy","Assassin","Jungle","S",53.8,2.4,21.6],["Julian","Fighter","Jungle / EXP Lane","S",53.0,3.1,17.4],["Kadita","Mage","Mid / Roam","A",51.8,1.7,4.3],["Kagura","Mage","Mid Lane","A",51.5,2.4,3.8],["Kaja","Support","Roam","B",50.4,0.9,1.9],["Kalea","Support","Roam / EXP Lane","S",53.3,2.6,18.2],
+      ["Karina","Assassin","Jungle","A",51.2,2.3,5.0],["Karrie","Marksman","Gold Lane","A",51.4,2.6,7.9],["Khaleed","Fighter","EXP / Roam","S",53.1,2.2,11.4],["Khufra","Tank","Roam","A",52.0,2.0,8.7],["Kimmy","Marksman","Mid / Gold Lane","C",48.7,0.8,0.5],["Lancelot","Assassin","Jungle","A",51.1,2.7,5.6],["Lapu-Lapu","Fighter","EXP Lane","A",51.6,1.7,2.8],["Layla","Marksman","Gold Lane","B",50.3,5.4,3.9],["Leomord","Fighter","Jungle / EXP Lane","B",50.8,1.3,1.4],["Lesley","Marksman","Gold Lane","A",51.2,3.8,5.7],
+      ["Ling","Assassin","Jungle","S",53.4,2.9,34.1],["Lolita","Support","Roam","S",54.3,1.9,9.6],["Lukas","Fighter","EXP / Jungle","S",53.6,3.4,23.7],["Lunox","Mage","Mid / Jungle","A",51.7,1.9,6.3],["Luo Yi","Mage","Mid Lane","A",52.1,1.6,7.1],["Lylia","Mage","Mid Lane","A",51.9,1.8,4.4],["Marcel","Support","Roam","S",53.0,2.5,16.9],["Martis","Fighter","Jungle","A",51.4,2.7,9.8],["Masha","Fighter","EXP / Jungle","A",52.0,1.2,4.1],["Mathilda","Support","Roam","S",53.5,1.9,24.0],
+      ["Melissa","Marksman","Gold Lane","A",52.1,2.5,6.0],["Minotaur","Tank","Roam","A",52.3,1.8,4.7],["Minsitthar","Fighter","EXP / Roam","A",52.4,1.9,7.5],["Miya","Marksman","Gold Lane","A",51.5,5.1,5.2],["Moskov","Marksman","Gold Lane","S",52.8,4.2,17.6],["Nana","Mage","Mid Lane","A",51.3,4.4,8.9],["Natalia","Assassin","Roam / Jungle","A",51.8,1.7,11.5],["Natan","Marksman","Gold Lane","A",52.2,2.0,5.8],["Nolan","Assassin","Jungle","S",52.9,2.5,22.8],["Novaria","Mage","Mid Lane","A",51.2,1.8,4.9],
+      ["Obsidia","Marksman","Gold Lane","S",53.3,3.1,19.4],["Odette","Mage","Mid Lane","B",50.9,2.2,2.6],["Paquito","Fighter","EXP / Jungle","A",51.0,1.9,3.4],["Pharsa","Mage","Mid Lane","A",51.6,2.3,4.0],["Phoveus","Fighter","EXP Lane","S",53.2,2.1,14.8],["Popol and Kupa","Marksman","Gold / Jungle","A",52.1,1.5,3.6],["Rafaela","Support","Roam","B",50.6,1.6,1.3],["Roger","Fighter","Gold / Jungle","A",51.7,2.4,8.1],["Ruby","Fighter","EXP / Roam","S",53.4,3.0,15.2],["Saber","Assassin","Jungle / Roam","A",51.1,3.2,18.4],
+      ["Selena","Assassin","Mid / Roam","B",49.9,2.1,6.9],["Silvanna","Fighter","EXP / Roam","B",50.2,1.4,1.2],["Sora","Fighter","EXP / Jungle","S",53.1,2.8,17.5],["Sun","Fighter","EXP / Jungle","A",51.8,2.9,4.3],["Suyou","Assassin","Jungle / EXP Lane","S",53.7,3.5,31.2],["Terizla","Fighter","EXP Lane","A",52.1,2.6,6.8],["Thamuz","Fighter","EXP / Jungle","A",51.5,2.0,3.1],["Tigreal","Tank","Roam","S",54.2,4.8,32.4],["Uranus","Tank","EXP Lane","B",50.5,1.3,1.8],["Vale","Mage","Mid Lane","B",50.7,2.4,2.5],
+      ["Valentina","Mage","Mid Lane","A",51.7,2.2,7.1],["Valir","Mage","Mid / Roam","A",51.4,2.1,6.0],["Vexana","Mage","Mid Lane","S",53.0,3.9,14.9],["Wanwan","Marksman","Gold Lane","A",51.6,2.0,12.6],["X.Borg","Fighter","EXP Lane","A",51.9,2.3,7.4],["Xavier","Mage","Mid Lane","A",52.0,2.6,5.3],["Yi Sun-shin","Marksman","Jungle","A",51.8,1.4,3.9],["Yin","Fighter","Jungle / EXP Lane","B",50.4,3.0,15.7],["Yu Zhong","Fighter","EXP Lane","S",52.6,2.6,9.4],["Yve","Mage","Mid Lane","A",51.5,1.2,2.9],
+      ["Zetian","Mage","Mid Lane","S",53.4,2.7,20.5],["Zhask","Mage","Mid Lane","A",52.3,2.2,11.8],["Zhuxin","Mage","Mid Lane","S",54.6,2.8,55.9],["Zilong","Fighter","EXP / Jungle","B",49.7,3.3,1.5]
+    ];
+
+    let heroes = RAW_134.map(([name, role, lane, tier, win, pick, ban], idx) => {
+      const p = ROLE_PRESETS[role] || ROLE_PRESETS.Fighter;
+      return {
+        id: String(idx + 1), name, role, lane, tier, win, pick, ban, img: "",
+        desc: `${lane} yo‘lagida o‘ynaladigan ${tier} darajali meta qahramon.`,
+        emblem: p.emblem, spell: p.spell, build: [...p.build], combo: p.combo,
+        tips: "", strengths: p.strengths, weaknesses: p.weaknesses
+      };
+    });
+
+    let combos = [
+      { id: "c1", title: "Tezkor Pick-off Juftligi", diff: "O‘rta", heroIds: ["2", "3"] },
+      { id: "c2", title: "AoE Jang Uchligi", diff: "Oson", heroIds: ["1", "3", "5"] }
+    ];
+
+    let role = "Barchasi", tier = "ALL", query = "", theme = "auto";
+    let teamIds = ["1", "3"], counterId = "1", editId = null;
+    let comboTarget = 5, comboPickIds = [], editComboId = null;
+
+    const root = document.getElementById("app-root");
+    const themeBtn = document.getElementById("theme-btn");
+
+    themeBtn.addEventListener("click", () => {
+      theme = theme === "auto" ? "light" : theme === "light" ? "dark" : "auto";
+      if (theme === "auto") {
+        root.removeAttribute("data-theme");
+        themeBtn.textContent = "Tizim rejimi";
+      } else {
+        root.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "light" ? "Yorug‘ rejim" : "Qorong‘u rejim";
+      }
+    });
+
+    function switchView(v) {
+      ["meta", "items", "counter", "team", "admin"].forEach(name => {
+        document.getElementById(`${name}-view`).classList.toggle("hidden", name !== v);
+      });
+      document.querySelectorAll(".view-tab").forEach(b => {
+        const active = b.dataset.view === v;
+        b.className = active
+          ? "view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]";
+      });
+    }
+
+    let itemCat = "Barchasi", itemQ = "";
+    function renderItemsCatalog() {
+      const cats = [
+        { k: "Barchasi", l: "Barchasi" }, { k: "Attack", l: "Hujum" }, { k: "Magic", l: "Sehr" },
+        { k: "Defense", l: "Himoya" }, { k: "Movement", l: "Oyoq kiyim" }, { k: "Jungle", l: "O‘rmon" }, { k: "Roam", l: "Roam" }
+      ];
+      document.getElementById("item-cat-bar").innerHTML = cats.map(c =>
+        `<button type="button" data-icat="${c.k}" class="px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+          itemCat === c.k ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)]"
+        }">${c.l}</button>`
+      ).join("");
+      document.querySelectorAll("[data-icat]").forEach(b => b.addEventListener("click", () => { itemCat = b.dataset.icat; renderItemsCatalog(); }));
+
+      const q = itemQ.trim().toLowerCase();
+      const filtered = ITEMS.filter(i => (itemCat === "Barchasi" || i.cat === itemCat) && (!q || i.name.toLowerCase().includes(q) || i.stat.toLowerCase().includes(q)));
+      document.getElementById("items-grid").innerHTML = filtered.map(i => `
+        <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-start gap-3">
+          ${itemBadge(i.name, 42)}
+          <div class="min-w-0 flex-1 text-xs">
+            <div class="flex items-center justify-between gap-2"><strong>${i.name}</strong><span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[10px]">${i.catUz}</span></div>
+            <p class="text-[var(--muted-foreground)] mt-1">${i.stat}</p>
+          </div>
+        </div>`).join("");
+    }
+    document.getElementById("item-search").addEventListener("input", e => { itemQ = e.target.value; renderItemsCatalog(); });
+
+    document.querySelectorAll(".view-tab").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+
+    function renderRoles() {
+      const bar = document.getElementById("role-bar");
+      bar.innerHTML = ROLES.map(r => `
+        <button type="button" data-role="${r}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+          role === r ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]"
+        }">${r === "Barchasi" ? r : ROLE_UZ[r]}</button>
+      `).join("");
+      bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { role = b.dataset.role; renderRoles(); renderGrid(); }));
+    }
+
+    const ROLE_ART = {
+      Tank: { bg: "from-sky-500/30 to-blue-950", ring: "border-sky-400/50", badge: "HIMOYA" },
+      Fighter: { bg: "from-orange-500/30 to-amber-950", ring: "border-orange-400/50", badge: "JANGCHI" },
+      Assassin: { bg: "from-purple-500/30 to-indigo-950", ring: "border-purple-400/50", badge: "QOTIL" },
+      Mage: { bg: "from-cyan-500/30 to-indigo-950", ring: "border-cyan-400/50", badge: "SEHR" },
+      Marksman: { bg: "from-amber-500/30 to-yellow-950", ring: "border-amber-400/50", badge: "OTUVCHI" },
+      Support: { bg: "from-emerald-500/30 to-green-950", ring: "border-emerald-400/50", badge: "YORDAM" }
+    };
+
+    function pctWidth(val, max) {
+      const n = Number(val);
+      return Number.isFinite(n) && n > 0 ? Math.min(100, Math.max(8, Math.round((n / max) * 100))) : 0;
+    }
+
+    function renderAnalytics() {
+      const topWin = [...heroes].sort((a,b) => b.win - a.win).slice(0, 4);
+      const topBan = [...heroes].sort((a,b) => b.ban - a.ban).slice(0, 4);
+      const tiers = ["S", "A", "B", "C"].map(t => ({ t, count: heroes.filter(h => h.tier === t).length }));
+      const tierColors = { S: "bg-amber-500", A: "bg-sky-400", B: "bg-violet-400", C: "bg-slate-500" };
+
+      document.getElementById("analytics-strip").innerHTML = `
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between text-xs"><strong class="font-bold">Eng yuqori G‘alaba</strong><span class="text-[var(--muted-foreground)]">Top 4</span></div>
+          <div class="space-y-2">
+            ${topWin.map(h => `
+              <button type="button" data-open="${h.id}" class="w-full grid grid-cols-[72px_1fr_44px] items-center gap-2 text-left text-xs cursor-pointer hover:text-[var(--primary)]">
+                <span class="font-semibold truncate">${h.name}</span>
+                <span class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden"><span class="block h-full rounded-full bg-[var(--success)]" style="width:${pctWidth(h.win,65)}%"></span></span>
+                <strong class="text-right text-[var(--success)]">${h.win}%</strong>
+              </button>`).join("")}
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between text-xs"><strong class="font-bold">Eng ko‘p Taqiq (Ban)</strong><span class="text-[var(--muted-foreground)]">Top 4</span></div>
+          <div class="space-y-2">
+            ${topBan.map(h => `
+              <button type="button" data-open="${h.id}" class="w-full grid grid-cols-[72px_1fr_44px] items-center gap-2 text-left text-xs cursor-pointer hover:text-[var(--primary)]">
+                <span class="font-semibold truncate">${h.name}</span>
+                <span class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden"><span class="block h-full rounded-full bg-[var(--error)]" style="width:${pctWidth(h.ban,60)}%"></span></span>
+                <strong class="text-right text-[var(--error)]">${h.ban}%</strong>
+              </button>`).join("")}
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between text-xs"><strong class="font-bold">Meta Daraja Taqsimoti</strong><span class="text-[var(--muted-foreground)]">${heroes.length} ta</span></div>
+          <div class="h-3 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden flex gap-0.5">
+            ${tiers.filter(x => x.count > 0).map(x => `<span class="h-full ${tierColors[x.t]}" style="width:${Math.round((x.count/heroes.length)*100)}%"></span>`).join("")}
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            ${tiers.map(x => `<div class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center gap-2"><span class="w-2 h-2 rounded-full ${tierColors[x.t]}"></span><span>${x.t} daraja</span><strong class="ml-auto">${x.count}</strong></div>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderGrid() {
+      renderAnalytics();
+      const q = query.trim().toLowerCase();
+      const list = heroes.filter(h =>
+        (role === "Barchasi" || h.role === role) &&
+        (tier === "ALL" || h.tier === tier) &&
+        (!q || h.name.toLowerCase().includes(q) || (h.lane || "").toLowerCase().includes(q))
+      );
+      document.getElementById("hero-count").textContent = `${heroes.length} ta`;
+      document.getElementById("combo-count").textContent = `${combos.length} ta`;
+      document.getElementById("nav-team-count").textContent = teamIds.length;
+
+      document.getElementById("hero-grid").innerHTML = list.map(h => {
+        const picked = teamIds.includes(h.id);
+        const art = ROLE_ART[h.role] || ROLE_ART.Fighter;
+        return `
+        <article class="rounded-xl bg-[var(--card)] border ${h.tier === "S" ? "border-[var(--accent)]/60" : "border-[var(--border)]"} overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5 hover:border-[var(--primary)]">
+          <div data-open="${h.id}" class="cursor-pointer flex-1">
+            <div class="h-36 relative flex items-center justify-center border-b border-[var(--border)] bg-gradient-to-br ${art.bg} overflow-hidden">
+              ${h.img
+                ? `<img src="${h.img}" alt="${h.name}" class="w-full h-full object-cover" />`
+                : `<div class="relative flex flex-col items-center justify-center gap-1.5 text-white">
+                    <div class="w-24 h-24 rounded-full border border-dashed ${art.ring} absolute"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-slate-950/80 border ${art.ring} flex flex-col items-center justify-center shadow-lg relative z-10">
+                      <span class="text-sm font-extrabold tracking-wider">${h.name.slice(0,2).toUpperCase()}</span>
+                    </div>
+                    <span class="text-[10px] font-bold tracking-widest text-slate-200 relative z-10">${art.badge}</span>
+                  </div>`}
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-bold bg-[var(--accent)] text-[var(--primary-foreground)]">${h.tier} DARAJA</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-950/75 text-white">${ROLE_UZ[h.role] || h.role}</span>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10.5px] font-semibold bg-slate-950/75 text-slate-100 border border-white/15">${h.lane || "Meta"}</span>
+            </div>
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold">${h.name}</h3>
+                <span class="text-[11px] font-semibold text-[var(--primary)]">Batafsil →</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${h.desc}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${(h.build || []).slice(0, 6).map(item => itemBadge(item, 26)).join("")}
+              </div>
+              <div class="space-y-1.5 pt-2 border-t border-[var(--border)] text-[11px]">
+                <div>
+                  <div class="flex justify-between mb-0.5"><span class="text-[var(--muted-foreground)] font-semibold">G‘ALABA</span><strong class="text-[var(--success)]">${h.win}%</strong></div>
+                  <div class="h-1.5 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full bg-[var(--success)]" style="width:${pctWidth(h.win,65)}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-0.5"><span class="text-[var(--muted-foreground)] font-semibold">TANLASH</span><strong class="text-[var(--primary)]">${h.pick}%</strong></div>
+                  <div class="h-1.5 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full bg-[var(--primary)]" style="width:${pctWidth(h.pick,25)}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-0.5"><span class="text-[var(--muted-foreground)] font-semibold">TAQIQ</span><strong class="text-[var(--error)]">${h.ban}%</strong></div>
+                  <div class="h-1.5 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full bg-[var(--error)]" style="width:${pctWidth(h.ban,60)}%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <button type="button" data-pick="${h.id}" class="w-full py-2 rounded-lg text-xs font-bold border cursor-pointer ${
+              picked ? "border-[var(--success)] bg-[var(--success)]/15 text-[var(--success)]" : "border-[var(--border)] bg-[var(--background)]"
+            }">${picked ? "✓ Jamoaga qo‘shildi" : "+ Jamoaga qo‘shish"}</button>
+          </div>
+        </article>`;
+      }).join("");
+
+      document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.open)));
+      document.querySelectorAll("[data-pick]").forEach(btn => btn.addEventListener("click", () => toggleTeamPick(btn.dataset.pick)));
+    }
+
+    function gaugeHtml(label, val, colorVar, max) {
+      const r = 20, c = 2 * Math.PI * r;
+      const pct = Math.min(100, Math.max(4, (Number(val) / max) * 100));
+      return `<div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center gap-2.5">
+        <svg class="w-11 h-11 -rotate-90 shrink-0" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="${r}" fill="none" stroke="var(--border)" stroke-width="5" />
+          <circle cx="26" cy="26" r="${r}" fill="none" stroke="var(${colorVar})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c - (pct/100)*c}" />
+        </svg>
+        <div><div class="text-[10px] font-bold text-[var(--muted-foreground)]">${label}</div><strong class="text-sm" style="color:var(${colorVar})">${val}%</strong></div>
+      </div>`;
+    }
+
+    function openModal(id) {
+      const h = heroes.find(x => x.id === id);
+      if (!h) return;
+      document.getElementById("m-name").textContent = h.name;
+      document.getElementById("m-tier").textContent = `${h.tier} DARAJA`;
+      document.getElementById("m-meta").textContent = `${ROLE_UZ[h.role] || h.role} • ${h.lane || "Meta"}`;
+      document.getElementById("m-gauges").innerHTML =
+        gaugeHtml("G‘ALABA", h.win, "--success", 70) +
+        gaugeHtml("TANLASH", h.pick, "--primary", 30) +
+        gaugeHtml("TAQIQ", h.ban, "--error", 65);
+      document.getElementById("m-desc").textContent = h.desc || "";
+      document.getElementById("m-emblem").textContent = h.emblem || "Kiritilmagan";
+      document.getElementById("m-spell").textContent = h.spell || "Kiritilmagan";
+      document.getElementById("m-build").innerHTML = (h.build || []).map((item, i) => {
+        const im = itemMeta(item);
+        return `<div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center gap-2.5">${itemBadge(item, 34)}<div class="min-w-0"><div class="font-bold truncate">${i+1}. ${item}</div><div class="text-[10.5px] text-[var(--muted-foreground)] truncate">${im.catUz} • ${im.stat}</div></div></div>`;
+      }).join("") || `<span class="text-[var(--muted-foreground)]">Build kiritilmagan</span>`;
+      document.getElementById("m-combo").innerHTML = (h.combo || "Kiritilmagan").split("→").map((s, i, arr) =>
+        `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--accent)]/40">${s.trim()}</span>${i < arr.length - 1 ? `<span class="text-[var(--accent)]">→</span>` : ""}`
+      ).join("");
+      document.getElementById("m-tips").textContent = h.tips || "";
+      document.getElementById("m-strong").textContent = (h.strengths || []).join(", ") || "—";
+      document.getElementById("m-weak").textContent = (h.weaknesses || []).join(", ") || "—";
+      document.getElementById("hero-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("m-close").addEventListener("click", () => document.getElementById("hero-modal").classList.add("hidden"));
+    document.getElementById("hero-modal").addEventListener("click", e => { if (e.target.id === "hero-modal") document.getElementById("hero-modal").classList.add("hidden"); });
+
+    function toggleTeamPick(id) {
+      if (teamIds.includes(id)) teamIds = teamIds.filter(x => x !== id);
+      else if (teamIds.length < 5) teamIds.push(id);
+      renderGrid();
+      renderTeam();
+    }
+
+    function renderCounter() {
+      document.getElementById("counter-hero-chips").innerHTML = heroes.map(h => `
+        <button type="button" data-ct="${h.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+          counterId === h.id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)]"
+        }">${h.name} (${h.tier})</button>
+      `).join("");
+      document.querySelectorAll("[data-ct]").forEach(b => b.addEventListener("click", () => { counterId = b.dataset.ct; renderCounter(); }));
+
+      const target = heroes.find(h => h.id === counterId) || heroes[0];
+      if (!target) return;
+      document.getElementById("counter-result").innerHTML = `
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold">Raqib: ${target.name}</h3>
+            <span class="px-2 py-0.5 rounded text-xs font-bold bg-[var(--accent)] text-[var(--primary-foreground)]">${target.tier} DARAJA</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${target.desc}</p>
+          <div class="p-3 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-xs">
+            <div class="font-bold text-[var(--accent)]">RAQIBNING XAVFLI COMBOSI</div>
+            <div class="font-semibold mt-1">${target.combo || "—"}</div>
+          </div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 class="text-base font-bold">${target.name} ga qarshi eng yaxshi tanlovlar</h3>
+          <div class="space-y-2">
+            ${(target.weaknesses || []).map(w => `
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-between text-xs">
+                <strong>${w}</strong>
+                <span class="text-[var(--success)] font-semibold">Tavsiya etilgan counter</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeam() {
+      const chosen = heroes.filter(h => teamIds.includes(h.id));
+      document.getElementById("nav-team-count").textContent = chosen.length;
+      document.getElementById("team-slots").innerHTML = [0,1,2,3,4].map(i => {
+        const h = chosen[i];
+        return h ? `
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-center relative">
+            <button type="button" data-rm="${h.id}" class="absolute top-1.5 right-2 text-[var(--error)] font-bold cursor-pointer">×</button>
+            <div class="w-10 h-10 mx-auto rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] font-bold flex items-center justify-center text-xs">${h.name.slice(0,2).toUpperCase()}</div>
+            <div class="text-xs font-bold mt-2">${h.name}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">${ROLE_UZ[h.role] || h.role}</div>
+          </div>` : `
+          <div class="p-3 rounded-xl border border-dashed border-[var(--border)] flex flex-col items-center justify-center text-xs text-[var(--muted-foreground)] min-h-[96px]">
+            <span class="text-lg text-[var(--accent)]">+</span>
+            <span>${i+1}-o‘rin</span>
+          </div>`;
+      }).join("");
+      document.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => toggleTeamPick(b.dataset.rm)));
+
+      const analysisEl = document.getElementById("team-analysis-box");
+      if (chosen.length < 2) {
+        analysisEl.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">Jonli tahlil uchun kamida 2 ta qahramon tanlang.</div>`;
+      } else {
+        const rolesPresent = new Set(chosen.map(h => h.role));
+        const avgWr = (chosen.reduce((s, h) => s + Number(h.win), 0) / chosen.length).toFixed(1);
+        const threats = {};
+        chosen.forEach(h => (h.weaknesses || []).forEach(w => { threats[w] = (threats[w] || 0) + 1; }));
+        const topThreats = Object.entries(threats).sort((a,b) => b[1]-a[1]).slice(0, 4);
+        analysisEl.innerHTML = `
+          <div class="pt-3 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between"><span class="font-bold">Rollar qamrovi</span><span class="text-[var(--success)] font-bold">O‘rtacha: ${avgWr}%</span></div>
+              <div class="flex flex-wrap gap-1.5">
+                ${["Tank","Fighter","Assassin","Mage","Marksman","Support"].map(r => `
+                  <span class="px-2 py-0.5 rounded border ${rolesPresent.has(r) ? "border-[var(--success)]/40 text-[var(--success)]" : "border-[var(--border)] opacity-50"}">${ROLE_UZ[r]} ${rolesPresent.has(r) ? "✓" : "—"}</span>
+                `).join("")}
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+              <div class="font-bold">Eng xavfli raqiblar (Ban tavsiyasi)</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${topThreats.map(([n, c]) => `<span class="px-2 py-0.5 rounded border border-[var(--error)]/40 text-[var(--error)]">${n}${c > 1 ? ` (×${c})` : ""}</span>`).join("")}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      document.getElementById("public-combo-grid").innerHTML = combos.map(c => {
+        const names = c.heroIds.map(id => heroes.find(h => h.id === id)?.name).filter(Boolean);
+        return `<div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs">
+          <div class="flex items-center justify-between"><strong>${c.title}</strong><span class="px-2 py-0.5 rounded border border-[var(--border)]">${c.heroIds.length}-lik • ${c.diff}</span></div>
+          <div class="flex flex-wrap gap-1.5">${names.map(n => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${n}</span>`).join("")}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderAdminList() {
+      document.getElementById("admin-list").innerHTML = heroes.map(h => `
+        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <strong>${h.name}</strong>
+            <span class="text-[var(--muted-foreground)] ml-2">${ROLE_UZ[h.role] || h.role} • ${h.tier} daraja • ${h.win}%</span>
+          </div>
+          <button type="button" data-edit="${h.id}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Tahrirlash</button>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => {
+        const h = heroes.find(x => x.id === btn.dataset.edit);
+        if (!h) return;
+        editId = h.id;
+        document.getElementById("form-title").textContent = `Tahrirlash: ${h.name}`;
+        document.getElementById("cancel-edit").classList.remove("hidden");
+        document.getElementById("f-name").value = h.name;
+        document.getElementById("f-role").value = h.role;
+        document.getElementById("f-tier").value = h.tier;
+        document.getElementById("f-wr").value = h.win;
+        document.getElementById("f-emblem").value = h.emblem || "";
+        document.getElementById("f-spell").value = h.spell || "";
+        document.getElementById("f-build").value = (h.build || []).join(", ");
+        document.getElementById("f-combo").value = h.combo || "";
+        document.getElementById("f-img").value = h.img || "";
+        document.getElementById("save-msg").textContent = "";
+      }));
+    }
+
+    document.getElementById("cancel-edit").addEventListener("click", () => {
+      editId = null;
+      document.getElementById("form-title").textContent = "Yangi qahramon qo‘shish";
+      document.getElementById("cancel-edit").classList.add("hidden");
+    });
+
+    document.getElementById("save-hero").addEventListener("click", () => {
+      const name = document.getElementById("f-name").value.trim();
+      if (!name) return;
+      const existing = editId ? heroes.find(h => h.id === editId) : null;
+      const item = {
+        id: editId || String(Date.now()),
+        name,
+        role: document.getElementById("f-role").value,
+        lane: existing?.lane || "Meta",
+        tier: document.getElementById("f-tier").value,
+        win: Number(document.getElementById("f-wr").value) || 50,
+        pick: existing?.pick || 10,
+        ban: existing?.ban || 5,
+        desc: existing?.desc || "Admin panel orqali yangilandi.",
+        emblem: document.getElementById("f-emblem").value.trim(),
+        spell: document.getElementById("f-spell").value.trim(),
+        build: document.getElementById("f-build").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 6),
+        combo: document.getElementById("f-combo").value.trim(),
+        tips: existing?.tips || "",
+        strengths: existing?.strengths || [],
+        weaknesses: existing?.weaknesses || [],
+        img: document.getElementById("f-img").value.trim()
+      };
+      if (editId) heroes = heroes.map(h => h.id === editId ? item : h);
+      else heroes.unshift(item);
+      document.getElementById("save-msg").textContent = `${name} saqlandi!`;
+      editId = null;
+      document.getElementById("form-title").textContent = "Yangi qahramon qo‘shish";
+      document.getElementById("cancel-edit").classList.add("hidden");
+      renderGrid(); renderCounter(); renderTeam(); renderAdminList(); renderComboPicker();
+    });
+
+    document.getElementById("admin-login-btn").addEventListener("click", () => {
+      const val = document.getElementById("admin-pass-input").value;
+      if (val === "admin123") {
+        document.getElementById("admin-login-box").classList.add("hidden");
+        document.getElementById("admin-panel-content").classList.remove("hidden");
+        document.getElementById("login-error").textContent = "";
+        document.getElementById("admin-pass-input").value = "";
+      } else {
+        document.getElementById("login-error").textContent = "Parol noto‘g‘ri (sinov uchun: admin123).";
+      }
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", () => {
+      document.getElementById("admin-panel-content").classList.add("hidden");
+      document.getElementById("admin-login-box").classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".admin-subtab").forEach(btn => btn.addEventListener("click", () => {
+      const tab = btn.dataset.admintab;
+      document.getElementById("admin-heroes-pane").classList.toggle("hidden", tab !== "heroes");
+      document.getElementById("admin-combos-pane").classList.toggle("hidden", tab !== "combos");
+      document.getElementById("admin-patch-pane").classList.toggle("hidden", tab !== "patch");
+      document.querySelectorAll(".admin-subtab").forEach(b => {
+        const active = b.dataset.admintab === tab;
+        b.className = active
+          ? "admin-subtab px-3 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "admin-subtab px-3 py-1 rounded-lg font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer";
+      });
+    }));
+
+    function renderComboPicker() {
+      document.getElementById("combo-pick-count").textContent = `Tanlandi: ${comboPickIds.length}/${comboTarget}`;
+      document.getElementById("combo-hero-picker").innerHTML = heroes.map(h => {
+        const on = comboPickIds.includes(h.id);
+        return `<button type="button" data-cpick="${h.id}" class="px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
+          on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "border-[var(--border)] bg-[var(--background)]"
+        }">${h.name}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-cpick]").forEach(b => b.addEventListener("click", () => {
+        const id = b.dataset.cpick;
+        if (comboPickIds.includes(id)) comboPickIds = comboPickIds.filter(x => x !== id);
+        else if (comboPickIds.length < comboTarget) comboPickIds.push(id);
+        renderComboPicker();
+      }));
+    }
+
+    function renderComboList() {
+      document.getElementById("admin-combo-list").innerHTML = combos.map(c => {
+        const names = c.heroIds.map(id => heroes.find(h => h.id === id)?.name).filter(Boolean).join(" + ");
+        return `<div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <strong>${c.title}</strong>
+            <span class="ml-2 px-1.5 py-0.5 rounded border border-[var(--border)]">${c.heroIds.length}-lik</span>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${names} • ${c.diff}</div>
+          </div>
+          <button type="button" data-cedit="${c.id}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Tahrirlash</button>
+        </div>`;
+      }).join("");
+      document.querySelectorAll("[data-cedit]").forEach(btn => btn.addEventListener("click", () => {
+        const c = combos.find(x => x.id === btn.dataset.cedit);
+        if (!c) return;
+        editComboId = c.id;
+        comboTarget = c.heroIds.length <= 2 ? 2 : c.heroIds.length <= 3 ? 3 : 5;
+        comboPickIds = [...c.heroIds];
+        document.getElementById("c-title").value = c.title;
+        document.getElementById("c-diff").value = c.diff;
+        document.getElementById("combo-form-title").textContent = `Tahrirlash: ${c.title}`;
+        document.getElementById("cancel-combo-edit").classList.remove("hidden");
+        renderComboPicker();
+      }));
+    }
+
+    document.querySelectorAll(".csize-btn").forEach(btn => btn.addEventListener("click", () => {
+      comboTarget = Number(btn.dataset.csize);
+      comboPickIds = comboPickIds.slice(0, comboTarget);
+      document.querySelectorAll(".csize-btn").forEach(b => {
+        const on = Number(b.dataset.csize) === comboTarget;
+        b.className = on
+          ? "csize-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "csize-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer";
+      });
+      renderComboPicker();
+    }));
+
+    document.getElementById("cancel-combo-edit").addEventListener("click", () => {
+      editComboId = null; comboPickIds = [];
+      document.getElementById("c-title").value = "";
+      document.getElementById("combo-form-title").textContent = "Yangi jamoa / combo tuzish";
+      document.getElementById("cancel-combo-edit").classList.add("hidden");
+      renderComboPicker();
+    });
+
+    document.getElementById("save-combo").addEventListener("click", () => {
+      const title = document.getElementById("c-title").value.trim();
+      if (!title || comboPickIds.length < 2) {
+        document.getElementById("combo-msg").textContent = "Nom va kamida 2 ta qahramon tanlang.";
+        return;
+      }
+      const item = { id: editComboId || String(Date.now()), title, diff: document.getElementById("c-diff").value, heroIds: [...comboPickIds] };
+      if (editComboId) combos = combos.map(c => c.id === editComboId ? item : c);
+      else combos.unshift(item);
+      editComboId = null; comboPickIds = [];
+      document.getElementById("c-title").value = "";
+      document.getElementById("combo-form-title").textContent = "Yangi jamoa / combo tuzish";
+      document.getElementById("cancel-combo-edit").classList.add("hidden");
+      document.getElementById("combo-msg").textContent = `${item.title} (${item.heroIds.length}-lik) saqlandi!`;
+      renderComboPicker(); renderComboList(); renderTeam(); renderGrid();
+    });
+
+    document.getElementById("save-patch-btn").addEventListener("click", () => {
+      const val = document.getElementById("p-name").value.trim();
+      if (val) document.getElementById("kpi-patch").textContent = val;
+    });
+    document.getElementById("clear-team-btn").addEventListener("click", () => { teamIds = []; renderGrid(); renderTeam(); });
+    document.getElementById("search-box").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+    document.getElementById("tier-box").addEventListener("change", e => { tier = e.target.value; renderGrid(); });
+
+    renderRoles(); renderGrid(); renderItemsCatalog(); renderCounter(); renderTeam(); renderAdminList(); renderComboPicker(); renderComboList();
+  </script>
+</body>
+</html>
