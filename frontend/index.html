@@ -84,9 +84,7 @@
           <button type="button" data-view="team" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">
             Jamoa (<span id="nav-team-count">0</span>)
           </button>
-          <button type="button" data-view="admin" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">
-            Boshqaruv
-          </button>
+          <a href="/admin.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] text-[var(--muted-foreground)]">Boshqaruv</a>
           <button id="theme-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
             Tizim rejimi
           </button>
@@ -199,184 +197,6 @@
         <h3 class="text-sm font-bold text-[var(--muted-foreground)]">Admin tavsiya qilgan jamoalar</h3>
         <div id="public-combo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </section>
-    </main>
-
-    <!-- ADMIN VIEW -->
-    <main id="admin-view" class="hidden max-w-4xl mx-auto px-4 py-5 space-y-5">
-      <section id="admin-login-box" class="max-w-md mx-auto p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-        <div>
-          <h2 class="text-lg font-bold">Admin hisobiga kirish</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">Boshqaruv paneli parol bilan himoyalangan. Sinov uchun parol: <code class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">admin123</code></p>
-        </div>
-        <label class="block space-y-1 text-xs">
-          <span class="text-[var(--muted-foreground)]">Admin paroli</span>
-          <input id="admin-pass-input" type="password" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" placeholder="Parolni kiriting..." />
-        </label>
-        <div class="flex items-center gap-3">
-          <button id="admin-login-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
-            Kirish
-          </button>
-          <span id="login-error" class="text-xs text-[var(--error)]"></span>
-        </div>
-      </section>
-
-      <div id="admin-panel-content" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-admintab="heroes" class="admin-subtab px-3 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-              Qahramonlar
-            </button>
-            <button type="button" data-admintab="combos" class="admin-subtab px-3 py-1 rounded-lg font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
-              Jamoalar va Kombolar (2/3/5-lik)
-            </button>
-            <button type="button" data-admintab="patch" class="admin-subtab px-3 py-1 rounded-lg font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">
-              Yamoq
-            </button>
-          </div>
-          <button id="admin-logout-btn" type="button" class="px-3 py-1 rounded-lg border border-[var(--border)] hover:border-[var(--error)] cursor-pointer">
-            Chiqish
-          </button>
-        </div>
-
-        <!-- Admin Heroes Pane -->
-        <div id="admin-heroes-pane" class="space-y-5">
-          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <h2 id="form-title" class="text-lg font-bold">Yangi qahramon qo‘shish</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">Pastdagi ro‘yxatdan "Tahrirlash"ni bossangiz, barcha build va kombo maydonlari ham avtomatik to‘ladi.</p>
-              </div>
-              <button id="cancel-edit" type="button" class="hidden px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs cursor-pointer">
-                Bekor qilish
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Qahramon nomi</span>
-                <input id="f-name" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Gusion" />
-              </label>
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Roli</span>
-                <select id="f-role" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-                  <option>Tank</option><option>Fighter</option><option>Assassin</option><option>Mage</option><option>Marksman</option><option>Support</option>
-                </select>
-              </label>
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Daraja</span>
-                <select id="f-tier" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-                  <option>S</option><option>A</option><option>B</option><option>C</option>
-                </select>
-              </label>
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">G‘alaba foizi (%)</span>
-                <input id="f-wr" type="number" step="0.1" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
-              </label>
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Emblema</span>
-                <input id="f-emblem" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Assassin (Rupture, Lethal Ignition)" />
-              </label>
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Battle Spell</span>
-                <input id="f-spell" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Flicker / Retribution" />
-              </label>
-              <label class="space-y-1 sm:col-span-2">
-                <span class="text-[var(--muted-foreground)]">Build (6 ta jihoz, vergul bilan)</span>
-                <input id="f-build" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Tough Boots, Hunter Strike, ..." />
-              </label>
-              <label class="space-y-1 sm:col-span-2">
-                <span class="text-[var(--muted-foreground)]">Tez o‘ldirish Combo ketma-ketligi</span>
-                <input id="f-combo" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Skill 2 → Skill 1 → Ultimate → Basic Attack" />
-              </label>
-              <label class="space-y-1 sm:col-span-2">
-                <span class="text-[var(--muted-foreground)]">Rasm havolasi (URL)</span>
-                <input id="f-img" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="https://..." />
-              </label>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <button id="save-hero" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
-                Saqlash (Demo)
-              </button>
-              <span id="save-msg" class="text-xs text-[var(--success)]"></span>
-            </div>
-          </section>
-
-          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-            <h3 class="text-sm font-bold">Mavjud qahramonlar</h3>
-            <div id="admin-list" class="divide-y divide-[var(--border)]"></div>
-          </section>
-        </div>
-
-        <!-- Admin Combos Pane -->
-        <div id="admin-combos-pane" class="hidden space-y-5">
-          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 id="combo-form-title" class="text-lg font-bold">Yangi jamoa / combo tuzish</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">2-lik, 3-lik yoki 5-lik kombolar tuzing va mavjudlarini tahrirlang.</p>
-              </div>
-              <button id="cancel-combo-edit" type="button" class="hidden px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs cursor-pointer">Bekor qilish</button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="text-[var(--muted-foreground)]">Combo turi:</span>
-              <button type="button" data-csize="2" class="csize-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">2-lik</button>
-              <button type="button" data-csize="3" class="csize-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer">3-lik</button>
-              <button type="button" data-csize="5" class="csize-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">5-lik</button>
-              <span id="combo-pick-count" class="ml-auto text-[var(--muted-foreground)]">Tanlandi: 0/5</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Combo nomi</span>
-                <input id="c-title" type="text" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="Masalan: Tigreal + Vexana Combo" />
-              </label>
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Qiyinlik</span>
-                <select id="c-diff" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-                  <option>Oson</option><option selected>O‘rta</option><option>Qiyin</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="text-xs text-[var(--muted-foreground)]">Qahramonlarni tanlang:</div>
-              <div id="combo-hero-picker" class="flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <button id="save-combo" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
-                Jamoani saqlash (Demo)
-              </button>
-              <span id="combo-msg" class="text-xs text-[var(--success)]"></span>
-            </div>
-          </section>
-
-          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-            <h3 class="text-sm font-bold">Tavsiya qilingan jamoalar</h3>
-            <div id="admin-combo-list" class="divide-y divide-[var(--border)]"></div>
-          </section>
-        </div>
-
-        <!-- Admin Patch Pane -->
-        <div id="admin-patch-pane" class="hidden">
-          <section class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-            <h2 class="text-lg font-bold">Yamoq (Patch) ma’lumoti</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1">
-                <span class="text-[var(--muted-foreground)]">Yamoq nomi</span>
-                <input id="p-name" type="text" value="Patch 1.9.32" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
-              </label>
-              <div class="flex items-end">
-                <button id="save-patch-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
-                  Yamoqni yangilash
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
     </main>
 
     <!-- HERO DETAIL MODAL (Build + Emblem + Skill Combo) -->
@@ -584,7 +404,7 @@
     });
 
     function switchView(v) {
-      ["meta", "items", "counter", "team", "admin"].forEach(name => {
+      ["meta", "items", "counter", "team"].forEach(name => {
         document.getElementById(`${name}-view`).classList.toggle("hidden", name !== v);
       });
       document.querySelectorAll(".view-tab").forEach(b => {
@@ -897,191 +717,47 @@
       }).join("");
     }
 
-    function renderAdminList() {
-      document.getElementById("admin-list").innerHTML = heroes.map(h => `
-        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <strong>${h.name}</strong>
-            <span class="text-[var(--muted-foreground)] ml-2">${ROLE_UZ[h.role] || h.role} • ${h.tier} daraja • ${h.win}%</span>
-          </div>
-          <button type="button" data-edit="${h.id}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Tahrirlash</button>
-        </div>
-      `).join("");
-      document.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => {
-        const h = heroes.find(x => x.id === btn.dataset.edit);
-        if (!h) return;
-        editId = h.id;
-        document.getElementById("form-title").textContent = `Tahrirlash: ${h.name}`;
-        document.getElementById("cancel-edit").classList.remove("hidden");
-        document.getElementById("f-name").value = h.name;
-        document.getElementById("f-role").value = h.role;
-        document.getElementById("f-tier").value = h.tier;
-        document.getElementById("f-wr").value = h.win;
-        document.getElementById("f-emblem").value = h.emblem || "";
-        document.getElementById("f-spell").value = h.spell || "";
-        document.getElementById("f-build").value = (h.build || []).join(", ");
-        document.getElementById("f-combo").value = h.combo || "";
-        document.getElementById("f-img").value = h.img || "";
-        document.getElementById("save-msg").textContent = "";
-      }));
+    // Serverdagi ma'lumotlar ichki ro'yxat ustiga qo'yiladi
+    const API = "https://ahmad-ml-meta-api.onrender.com/api";
+    const clean = v => String(v ?? "").replace(/[<>"'&`]/g, "");
+    async function getJson(path) {
+      const r = await fetch(API + path);
+      if (!r.ok) throw new Error(path);
+      return r.json();
     }
-
-    document.getElementById("cancel-edit").addEventListener("click", () => {
-      editId = null;
-      document.getElementById("form-title").textContent = "Yangi qahramon qo‘shish";
-      document.getElementById("cancel-edit").classList.add("hidden");
-    });
-
-    document.getElementById("save-hero").addEventListener("click", () => {
-      const name = document.getElementById("f-name").value.trim();
-      if (!name) return;
-      const existing = editId ? heroes.find(h => h.id === editId) : null;
-      const item = {
-        id: editId || String(Date.now()),
-        name,
-        role: document.getElementById("f-role").value,
-        lane: existing?.lane || "Meta",
-        tier: document.getElementById("f-tier").value,
-        win: Number(document.getElementById("f-wr").value) || 50,
-        pick: existing?.pick || 10,
-        ban: existing?.ban || 5,
-        desc: existing?.desc || "Admin panel orqali yangilandi.",
-        emblem: document.getElementById("f-emblem").value.trim(),
-        spell: document.getElementById("f-spell").value.trim(),
-        build: document.getElementById("f-build").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 6),
-        combo: document.getElementById("f-combo").value.trim(),
-        tips: existing?.tips || "",
-        strengths: existing?.strengths || [],
-        weaknesses: existing?.weaknesses || [],
-        img: document.getElementById("f-img").value.trim()
-      };
-      if (editId) heroes = heroes.map(h => h.id === editId ? item : h);
-      else heroes.unshift(item);
-      document.getElementById("save-msg").textContent = `${name} saqlandi!`;
-      editId = null;
-      document.getElementById("form-title").textContent = "Yangi qahramon qo‘shish";
-      document.getElementById("cancel-edit").classList.add("hidden");
-      renderGrid(); renderCounter(); renderTeam(); renderAdminList(); renderComboPicker();
-    });
-
-    document.getElementById("admin-login-btn").addEventListener("click", () => {
-      const val = document.getElementById("admin-pass-input").value;
-      if (val === "admin123") {
-        document.getElementById("admin-login-box").classList.add("hidden");
-        document.getElementById("admin-panel-content").classList.remove("hidden");
-        document.getElementById("login-error").textContent = "";
-        document.getElementById("admin-pass-input").value = "";
-      } else {
-        document.getElementById("login-error").textContent = "Parol noto‘g‘ri (sinov uchun: admin123).";
-      }
-    });
-
-    document.getElementById("admin-logout-btn").addEventListener("click", () => {
-      document.getElementById("admin-panel-content").classList.add("hidden");
-      document.getElementById("admin-login-box").classList.remove("hidden");
-    });
-
-    document.querySelectorAll(".admin-subtab").forEach(btn => btn.addEventListener("click", () => {
-      const tab = btn.dataset.admintab;
-      document.getElementById("admin-heroes-pane").classList.toggle("hidden", tab !== "heroes");
-      document.getElementById("admin-combos-pane").classList.toggle("hidden", tab !== "combos");
-      document.getElementById("admin-patch-pane").classList.toggle("hidden", tab !== "patch");
-      document.querySelectorAll(".admin-subtab").forEach(b => {
-        const active = b.dataset.admintab === tab;
-        b.className = active
-          ? "admin-subtab px-3 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
-          : "admin-subtab px-3 py-1 rounded-lg font-semibold border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer";
+    async function loadServer() {
+      const [h, m, c] = await Promise.allSettled([getJson("/heroes"), getJson("/meta"), getJson("/combos")]);
+      const ids = {};
+      if (h.status === "fulfilled") h.value.forEach(x => {
+        const name = clean(x.name), role_ = ROLE_UZ[x.role] ? x.role : "Fighter";
+        let hero = heroes.find(y => y.name.toLowerCase() === name.toLowerCase());
+        if (!hero) {
+          const p = ROLE_PRESETS[role_];
+          hero = { id: clean(x.id), name, lane: "", win: 0, pick: 0, ban: 0, img: "", desc: "", tips: "",
+            emblem: p.emblem, spell: p.spell, build: [...p.build], combo: p.combo, strengths: p.strengths, weaknesses: p.weaknesses };
+          heroes.unshift(hero);
+        }
+        ids[x.id] = hero.id;
+        hero.role = role_;
+        hero.tier = ["S","A","B","C"].includes(x.tier) ? x.tier : "B";
+        if (x.lane) hero.lane = clean(x.lane);
+        if (x.win_rate != null) hero.win = Number(x.win_rate);
+        if (x.pick_rate != null) hero.pick = Number(x.pick_rate);
+        if (x.ban_rate != null) hero.ban = Number(x.ban_rate);
+        if (/^https:/.test(x.portrait_url || "")) hero.img = clean(x.portrait_url);
+        if (x.description) hero.desc = clean(x.description);
       });
-    }));
-
-    function renderComboPicker() {
-      document.getElementById("combo-pick-count").textContent = `Tanlandi: ${comboPickIds.length}/${comboTarget}`;
-      document.getElementById("combo-hero-picker").innerHTML = heroes.map(h => {
-        const on = comboPickIds.includes(h.id);
-        return `<button type="button" data-cpick="${h.id}" class="px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
-          on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "border-[var(--border)] bg-[var(--background)]"
-        }">${h.name}</button>`;
-      }).join("");
-      document.querySelectorAll("[data-cpick]").forEach(b => b.addEventListener("click", () => {
-        const id = b.dataset.cpick;
-        if (comboPickIds.includes(id)) comboPickIds = comboPickIds.filter(x => x !== id);
-        else if (comboPickIds.length < comboTarget) comboPickIds.push(id);
-        renderComboPicker();
-      }));
+      if (c.status === "fulfilled" && c.value.length) combos = c.value.map(x => ({
+        id: clean(x.id), title: clean(x.title), diff: clean(x.difficulty), heroIds: (x.hero_ids || []).map(i => ids[i]).filter(Boolean) }));
+      if (m.status === "fulfilled" && m.value.patch_name) document.getElementById("kpi-patch").textContent = m.value.patch_name;
+      renderRoles(); renderGrid(); renderCounter(); renderTeam();
     }
 
-    function renderComboList() {
-      document.getElementById("admin-combo-list").innerHTML = combos.map(c => {
-        const names = c.heroIds.map(id => heroes.find(h => h.id === id)?.name).filter(Boolean).join(" + ");
-        return `<div class="py-2.5 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <strong>${c.title}</strong>
-            <span class="ml-2 px-1.5 py-0.5 rounded border border-[var(--border)]">${c.heroIds.length}-lik</span>
-            <div class="text-[var(--muted-foreground)] mt-0.5">${names} • ${c.diff}</div>
-          </div>
-          <button type="button" data-cedit="${c.id}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer">Tahrirlash</button>
-        </div>`;
-      }).join("");
-      document.querySelectorAll("[data-cedit]").forEach(btn => btn.addEventListener("click", () => {
-        const c = combos.find(x => x.id === btn.dataset.cedit);
-        if (!c) return;
-        editComboId = c.id;
-        comboTarget = c.heroIds.length <= 2 ? 2 : c.heroIds.length <= 3 ? 3 : 5;
-        comboPickIds = [...c.heroIds];
-        document.getElementById("c-title").value = c.title;
-        document.getElementById("c-diff").value = c.diff;
-        document.getElementById("combo-form-title").textContent = `Tahrirlash: ${c.title}`;
-        document.getElementById("cancel-combo-edit").classList.remove("hidden");
-        renderComboPicker();
-      }));
-    }
-
-    document.querySelectorAll(".csize-btn").forEach(btn => btn.addEventListener("click", () => {
-      comboTarget = Number(btn.dataset.csize);
-      comboPickIds = comboPickIds.slice(0, comboTarget);
-      document.querySelectorAll(".csize-btn").forEach(b => {
-        const on = Number(b.dataset.csize) === comboTarget;
-        b.className = on
-          ? "csize-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
-          : "csize-btn px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer";
-      });
-      renderComboPicker();
-    }));
-
-    document.getElementById("cancel-combo-edit").addEventListener("click", () => {
-      editComboId = null; comboPickIds = [];
-      document.getElementById("c-title").value = "";
-      document.getElementById("combo-form-title").textContent = "Yangi jamoa / combo tuzish";
-      document.getElementById("cancel-combo-edit").classList.add("hidden");
-      renderComboPicker();
-    });
-
-    document.getElementById("save-combo").addEventListener("click", () => {
-      const title = document.getElementById("c-title").value.trim();
-      if (!title || comboPickIds.length < 2) {
-        document.getElementById("combo-msg").textContent = "Nom va kamida 2 ta qahramon tanlang.";
-        return;
-      }
-      const item = { id: editComboId || String(Date.now()), title, diff: document.getElementById("c-diff").value, heroIds: [...comboPickIds] };
-      if (editComboId) combos = combos.map(c => c.id === editComboId ? item : c);
-      else combos.unshift(item);
-      editComboId = null; comboPickIds = [];
-      document.getElementById("c-title").value = "";
-      document.getElementById("combo-form-title").textContent = "Yangi jamoa / combo tuzish";
-      document.getElementById("cancel-combo-edit").classList.add("hidden");
-      document.getElementById("combo-msg").textContent = `${item.title} (${item.heroIds.length}-lik) saqlandi!`;
-      renderComboPicker(); renderComboList(); renderTeam(); renderGrid();
-    });
-
-    document.getElementById("save-patch-btn").addEventListener("click", () => {
-      const val = document.getElementById("p-name").value.trim();
-      if (val) document.getElementById("kpi-patch").textContent = val;
-    });
     document.getElementById("clear-team-btn").addEventListener("click", () => { teamIds = []; renderGrid(); renderTeam(); });
     document.getElementById("search-box").addEventListener("input", e => { query = e.target.value; renderGrid(); });
     document.getElementById("tier-box").addEventListener("change", e => { tier = e.target.value; renderGrid(); });
 
-    renderRoles(); renderGrid(); renderItemsCatalog(); renderCounter(); renderTeam(); renderAdminList(); renderComboPicker(); renderComboList();
+    renderRoles(); renderGrid(); renderItemsCatalog(); renderCounter(); renderTeam(); loadServer();
   </script>
 </body>
 </html>
