@@ -101,6 +101,12 @@ app.post('/api/admin/combos', adminOnly, asyncRoute(async (req,res) => {
   res.status(201).json(data);
 }));
 
+app.delete('/api/admin/combos/:id', adminOnly, asyncRoute(async (req,res) => {
+  const { error } = await db.from('combos').delete().eq('id',req.params.id);
+  if (error) throw error;
+  res.json({ ok:true });
+}));
+
 function cleanHero(h) {
   const allowedRoles = ['Tank','Fighter','Assassin','Mage','Marksman','Support'];
   const allowedTiers = ['S','A','B','C'];

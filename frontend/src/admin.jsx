@@ -42,6 +42,11 @@ function Admin() {
     description: ''
   });
 
+  const [editId, setEditId] = useState(null);
+  const [combos, setCombos] = useState([]);
+  const emptyCombo = { title: '', difficulty: 'O‘rta', hero_ids: [] };
+  const [combo, setCombo] = useState(emptyCombo);
+
   const headers = {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${token}`
@@ -53,6 +58,9 @@ function Admin() {
         fetch(API + '/heroes'),
         fetch(API + '/meta')
       ]);
+
+      const c = await fetch(API + '/combos');
+      if (c.ok) setCombos(await c.json());
 
       if (h.ok) setHeroes(await h.json());
 
@@ -123,8 +131,8 @@ function Admin() {
     e.preventDefault();
 
     try {
-      const r = await fetch(API + '/admin/heroes', {
-        method: 'POST',
+      const r = await fetch(API + '/admin/heroes' + (editId ? '/' + editId : ''), {
+        method: editId ? 'PUT' : 'POST',
         headers,
         body: JSON.stringify(form)
       });
@@ -133,21 +141,48 @@ function Admin() {
 
       setMsg(
         r.ok
-          ? 'Yangi qahramon qo‘shildi.'
+          ? (editId ? 'Qahramon yangilandi.' : 'Yangi qahramon qo‘shildi.')
           : d.error || 'Qahramonni qo‘shishda xatolik yuz berdi.'
       );
 
       if (r.ok) {
-        setForm({
-          ...form,
-          name: '',
-          description: ''
-        });
+        clearForm();
         load();
       }
     } catch {
       setMsg('Server bilan aloqa yo‘q.');
     }
+  }
+
+  function clearForm() {
+    setEditId(null);
+    setForm({ name: '', role: 'Tank', tier: 'S', lane: '', win_rate: '', pick_rate: '',
+      ban_rate: '', portrait_url: '', description: '' });
+  }
+
+  function edit(h) {
+    setEditId(h.id);
+    setForm(Object.fromEntries(Object.entries(h).map(([k, v]) => [k, v ?? ''])));
+    window.scrollTo(0, 0);
+  }
+
+  async function sendCombo(path, options, done) {
+    try {
+      const r = await fetch(API + '/admin/combos' + path, { ...options, headers });
+      if (!r.ok) return setMsg('Combo bilan amal bajarilmadi (' + r.status + ').');
+      setMsg(done);
+      setCombo(emptyCombo);
+      load();
+    } catch {
+      setMsg('Server bilan aloqa yo‘q.');
+    }
+  }
+
+  function saveCombo(e) {
+    e.preventDefault();
+    if (combo.hero_ids.length < 2 || combo.hero_ids.length > 5)
+      return setMsg('Combo uchun 2–5 ta qahramon tanlang.');
+    sendCombo('', { method: 'POST', body: JSON.stringify(combo) }, 'Combo qo‘shildi.');
   }
 
   async function del(id) {
@@ -176,7 +211,8 @@ function Admin() {
       {label}
       <input
         type={type}
-        value={form[key]}
+        value={form[key] ?? ''}
+        step="any"
         onChange={e =>
           setForm({ ...form, [key]: e.target.value })
         }
@@ -285,7 +321,7 @@ function Admin() {
               className="builder admin-form"
               onSubmit={addHero}
             >
-              <h3>Yangi qahramon qo‘shish</h3>
+              <h3>{editId ? 'Qahramonni tahrirlash' : 'Yangi qahramon qo‘shish'}</h3>
 
               <div className="admin-fields">
                 {field('Qahramon nomi', 'name')}
@@ -337,8 +373,13 @@ function Admin() {
               </div>
 
               <button className="primary" type="submit">
-                Qahramonni qo‘shish
+                {editId ? 'O‘zgarishlarni saqlash' : 'Qahramonni qo‘shish'}
               </button>
+              {editId && (
+                <button className="secondary" type="button" onClick={clearForm}>
+                  Bekor qilish
+                </button>
+              )}
             </form>
 
             <div className="builder">
@@ -352,6 +393,10 @@ function Admin() {
                     {roleNames[h.role] || h.role} · {h.tier} daraja
                   </span>
 
+                  <button type="button" onClick={() => edit(h)}>
+                    Tahrirlash
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => del(h.id)}
@@ -361,6 +406,40 @@ function Admin() {
                 </div>
               ))}
             </div>
+
+            <form className="builder admin-form" onSubmit={saveCombo}>
+              <h3>Jamoa (combo) qo‘shish</h3>
+              <label>
+                Combo nomi
+                <input value={combo.title} required
+                  onChange={e => setCombo({ ...combo, title: e.target.value })} />
+              </label>
+              <label>
+                Qiyinligi
+                <select value={combo.difficulty}
+                  onChange={e => setCombo({ ...combo, difficulty: e.target.value })}>
+                  {['Oson', 'O‘rta', 'Qiyin'].map(x => <option key={x}>{x}</option>)}
+                </select>
+              </label>
+              <label>
+                Qahramonlar (2–5 ta, Ctrl bosib tanlang)
+                <select multiple size={8} value={combo.hero_ids}
+                  onChange={e => setCombo({ ...combo,
+                    hero_ids: Array.from(e.target.selectedOptions, o => o.value) })}>
+                  {heroes.map(h => <option key={h.id} value={h.id}>{h.name}</option>)}
+                </select>
+              </label>
+              <button className="primary" type="submit">Combo qo‘shish</button>
+              {combos.map(c => (
+                <div className="admin-hero" key={c.id}>
+                  <b>{c.title}</b>
+                  <button type="button" onClick={() => confirm('Combo o‘chirilsinmi?') &&
+                    sendCombo('/' + c.id, { method: 'DELETE' }, 'Combo o‘chirildi.')}>
+                    O‘chirish
+                  </button>
+                </div>
+              ))}
+            </form>
 
             <button
               className="secondary logout"
