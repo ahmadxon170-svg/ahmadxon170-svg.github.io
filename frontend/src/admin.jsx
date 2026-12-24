@@ -47,6 +47,8 @@ function Admin() {
   const emptyCombo = { title: '', difficulty: 'O‘rta', hero_ids: [] };
   const [combo, setCombo] = useState(emptyCombo);
 
+  const [find, setFind] = useState('');
+
   const headers = {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${token}`
@@ -385,7 +387,9 @@ function Admin() {
             <div className="builder">
               <h3>Mavjud qahramonlar ({heroes.length})</h3>
 
-              {heroes.map(h => (
+              <div className="admin-form"><label>Qidirish<input value={find} onChange={e => setFind(e.target.value)} /></label></div>
+
+              {heroes.filter(h => h.name.toLowerCase().includes(find.toLowerCase())).map(h => (
                 <div className="admin-hero" key={h.id}>
                   <b>{h.name}</b>
 

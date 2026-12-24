@@ -146,6 +146,7 @@
       </section>
 
       <section id="hero-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></section>
+      <button id="more-btn" type="button" class="hidden w-full py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm font-bold cursor-pointer"></button>
     </main>
 
     <!-- ITEMS CATALOG VIEW -->
@@ -170,7 +171,8 @@
           <h2 class="text-lg font-bold">Counter-Pick Yordamchisi</h2>
           <p class="text-xs text-[var(--muted-foreground)]">Raqib tanlagan qahramonni bosing — unga qarshi eng yaxshi counterlar va xavfli combosi chiqadi.</p>
         </div>
-        <div id="counter-hero-chips" class="flex flex-wrap gap-2"></div>
+        <input id="counter-search" type="search" placeholder="Raqib qahramon nomini yozing…" class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+        <div id="counter-hero-chips" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto"></div>
       </section>
 
       <section id="counter-result" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></section>
@@ -386,7 +388,9 @@
     ];
 
     let role = "Barchasi", tier = "ALL", query = "", theme = "auto";
-    let teamIds = ["1", "3"], counterId = "1", editId = null;
+    let teamIds = ["1", "3"];
+    try { const t = JSON.parse(localStorage.getItem("ml-team")); if (Array.isArray(t)) teamIds = t; } catch {}
+    let counterId = "1", editId = null;
     let comboTarget = 5, comboPickIds = [], editComboId = null;
 
     const root = document.getElementById("app-root");
@@ -450,7 +454,7 @@
           role === r ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]"
         }">${r === "Barchasi" ? r : ROLE_UZ[r]}</button>
       `).join("");
-      bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { role = b.dataset.role; renderRoles(); renderGrid(); }));
+      bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { role = b.dataset.role; limit = 24; renderRoles(); renderGrid(); }));
     }
 
     const ROLE_ART = {
@@ -507,6 +511,8 @@
         </div>`;
     }
 
+    let limit = 24;
+    document.getElementById("more-btn").addEventListener("click", () => { limit += 24; renderGrid(); });
     function renderGrid() {
       renderAnalytics();
       const q = query.trim().toLowerCase();
@@ -515,11 +521,15 @@
         (tier === "ALL" || h.tier === tier) &&
         (!q || h.name.toLowerCase().includes(q) || (h.lane || "").toLowerCase().includes(q))
       );
+      const more = document.getElementById("more-btn");
+      more.classList.toggle("hidden", list.length <= limit);
+      more.textContent = `Yana ko‘rsatish (${list.length - limit})`;
+      try { localStorage.setItem("ml-team", JSON.stringify(teamIds)); } catch {}
       document.getElementById("hero-count").textContent = `${heroes.length} ta`;
       document.getElementById("combo-count").textContent = `${combos.length} ta`;
       document.getElementById("nav-team-count").textContent = teamIds.length;
 
-      document.getElementById("hero-grid").innerHTML = list.map(h => {
+      document.getElementById("hero-grid").innerHTML = list.slice(0, limit).map(h => {
         const picked = teamIds.includes(h.id);
         const art = ROLE_ART[h.role] || ROLE_ART.Fighter;
         return `
@@ -625,8 +635,9 @@
       renderTeam();
     }
 
+    document.getElementById("counter-search").addEventListener("input", () => renderCounter());
     function renderCounter() {
-      document.getElementById("counter-hero-chips").innerHTML = heroes.map(h => `
+      document.getElementById("counter-hero-chips").innerHTML = heroes.filter(h => h.name.toLowerCase().includes(document.getElementById("counter-search").value.trim().toLowerCase())).map(h => `
         <button type="button" data-ct="${h.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
           counterId === h.id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)]"
         }">${h.name} (${h.tier})</button>
@@ -754,8 +765,8 @@
     }
 
     document.getElementById("clear-team-btn").addEventListener("click", () => { teamIds = []; renderGrid(); renderTeam(); });
-    document.getElementById("search-box").addEventListener("input", e => { query = e.target.value; renderGrid(); });
-    document.getElementById("tier-box").addEventListener("change", e => { tier = e.target.value; renderGrid(); });
+    document.getElementById("search-box").addEventListener("input", e => { query = e.target.value; limit = 24; renderGrid(); });
+    document.getElementById("tier-box").addEventListener("change", e => { tier = e.target.value; limit = 24; renderGrid(); });
 
     renderRoles(); renderGrid(); renderItemsCatalog(); renderCounter(); renderTeam(); loadServer();
   </script>
